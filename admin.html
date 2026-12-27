@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuantEdge Labs — Panel Privado de Analíticas y Ventas (D1)</title>
+  <title>QuantEdge Labs — Control de Licencias &amp; Analíticas (Cloudflare D1)</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/jpeg" href="img/charttrading_logo.jpg" />
   <style>
     :root {
-      --bg: #05080f;
-      --card: #0c1220;
-      --border: rgba(148, 163, 184, 0.16);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --emerald: #10b981;
-      --cyan: #06b6d4;
+      --bg: #080a0e;
+      --card: #0e1117;
+      --card-2: #141923;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f6fa;
+      --muted: #8b95a5;
+      --accent: #10b981;
+      --danger: #ef4444;
       --amber: #f59e0b;
+      --cyan: #06b6d4;
+      --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -25,190 +28,287 @@
       padding: 24px 18px 60px;
       line-height: 1.5;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; }
+    .wrap { max-width: 1220px; margin: 0 auto; }
     header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
-    header h1 { font-size: 1.35rem; font-weight: 800; }
-    .badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+    header h1 { font-size: 1.25rem; font-weight: 700; }
+    .sub-badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 3px 9px;
+      border-radius: 6px;
     }
     .login-box {
-      max-width: 420px;
-      margin: 70px auto;
+      max-width: 400px;
+      margin: 80px auto;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 14px;
       padding: 28px;
       text-align: center;
     }
-    .login-box h2 { margin-bottom: 8px; }
-    .login-box p { color: var(--muted); font-size: 0.88rem; margin-bottom: 18px; }
+    .login-box h2 { margin-bottom: 8px; font-size: 1.2rem; }
+    .login-box p { color: var(--muted); font-size: 0.86rem; margin-bottom: 18px; }
     input, select {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: #070b14;
+      background: #080a0e;
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
     button {
-      padding: 11px 18px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(135deg, #059669, var(--emerald));
-      color: #fff;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #04120c;
       font-weight: 700;
+      font-size: 0.84rem;
       cursor: pointer;
     }
-    button:hover { opacity: 0.92; }
-    .btn-sec {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid var(--border);
+    button:hover { opacity: 0.9; }
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border-color: var(--border);
     }
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      border-radius: 6px;
+    }
+    .btn-red { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .btn-cyan { background: rgba(6, 182, 212, 0.16); color: #67e8f9; border-color: rgba(6, 182, 212, 0.35); }
+    .btn-amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 8px 16px;
+    }
+    .tab-btn.active {
+      background: var(--card-2);
+      color: #fff;
+      border-color: var(--border);
+    }
+
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
     }
     .kpi {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 12px;
+      padding: 16px;
     }
-    .kpi .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .kpi .val { font-size: 1.9rem; font-weight: 900; margin-top: 6px; color: #fff; }
-    .kpi .sub { font-size: 0.78rem; color: #6ee7b7; margin-top: 4px; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-bottom: 22px;
-    }
+    .kpi .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi .val { font-family: var(--mono); font-size: 1.7rem; font-weight: 700; margin-top: 4px; color: #fff; }
+    .kpi .sub { font-size: 0.76rem; color: var(--accent); margin-top: 3px; }
+
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 20px;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
     }
-    .panel h3 { font-size: 1.02rem; margin-bottom: 14px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td {
-      text-align: left;
-      padding: 9px 10px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-    }
-    th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
+    .panel h3 { font-size: 0.96rem; margin-bottom: 14px; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
       gap: 10px;
       margin-bottom: 12px;
     }
-    .err { color: #f87171; font-size: 0.85rem; margin-top: 10px; }
-    .ok { color: #6ee7b7; font-size: 0.85rem; margin-top: 10px; }
-    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: middle;
+    }
+    th {
+      font-family: var(--mono);
+      color: var(--muted);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+    }
+    .st-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+    .st-active { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .st-demo { background: rgba(6, 182, 212, 0.16); color: #67e8f9; }
+    .st-suspended { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .actions-cell { display: flex; flex-wrap: wrap; gap: 5px; }
+    .err { color: #f87171; font-size: 0.84rem; margin-top: 8px; }
+    .ok { color: #6ee7b7; font-size: 0.84rem; margin-top: 8px; }
+    code { font-family: var(--mono); font-size: 0.78rem; color: #e2e8f0; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div id="loginView" class="login-box">
-      <h2>📊 QuantEdge Labs Admin</h2>
-      <p>Ingresa tu clave privada para ver visitas, descargas de demo y compras registradas en Cloudflare D1.</p>
-      <input type="password" id="adminKeyInput" placeholder="Clave privada de administrador" onkeydown="if(event.key==='Enter') doLogin()" />
+      <h2>QuantEdge Labs · Panel Privado</h2>
+      <p>Control de licencias en tiempo real, cuentas demo, visitas y ventas en Cloudflare D1.</p>
+      <input type="password" id="adminKeyInput" placeholder="Clave de administrador" onkeydown="if(event.key==='Enter') doLogin()" />
       <button style="width:100%; margin-top:12px;" onclick="doLogin()">Entrar al Panel</button>
       <div id="loginErr" class="err"></div>
     </div>
 
     <div id="dashView" style="display:none;">
       <header>
-        <div>
-          <h1>📊 QuantEdge Labs — Base de Datos en Vivo (Cloudflare D1)</h1>
-          <span class="badge">SQLite Edge · 0% Comisiones</span>
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <h1>QuantEdge Labs — Control Remoto &amp; Analíticas</h1>
+          <span class="sub-badge">Cloudflare D1 Live</span>
         </div>
-        <div style="display:flex; gap:10px;">
-          <button class="btn-sec" onclick="loadStats()">🔄 Actualizar</button>
-          <a href="/" style="color:#6ee7b7; text-decoration:none; align-self:center; font-size:0.88rem;">← Ver Tienda</a>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="btn-ghost" onclick="refreshAll()">Actualizar datos</button>
+          <a href="/" style="color:#6ee7b7; text-decoration:none; font-size:0.85rem;">← Ir a la tienda</a>
         </div>
       </header>
 
       <div class="kpis" id="kpiCards"></div>
 
-      <!-- Registrar Compra Completa -->
-      <div class="panel">
-        <h3>💰 Registrar Compra Completa (Guardar en Base de Datos D1)</h3>
-        <div class="form-grid">
-          <select id="sProd">
-            <option value="charttrading">ChartTrading PRO v2.5</option>
-            <option value="clipforge">ClipForge AI PRO v1.0</option>
-          </select>
-          <select id="sPlan">
-            <option value="Lifetime License">Lifetime License</option>
-            <option value="Monthly PRO">Monthly PRO</option>
-          </select>
-          <input type="number" id="sAmount" placeholder="Monto USD (ej: 150)" value="150" />
-          <select id="sMethod">
-            <option value="Binance Pay">Binance Pay</option>
-            <option value="Wallet Crypto">Wallet Crypto (USDT)</option>
-          </select>
-          <input type="text" id="sKey" placeholder="Clave PRO entregada (CTPRO-...)" />
-          <input type="text" id="sNote" placeholder="Cliente / WhatsApp / Nota" />
-        </div>
-        <button onclick="recordSale()">✅ Guardar Venta en D1</button>
-        <div id="saleMsg"></div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLic" onclick="switchTab('licenses')">Licencias y Demos en Tiempo Real</button>
+        <button class="tab-btn" id="tabStats" onclick="switchTab('analytics')">Visitas, Descargas y Ventas</button>
       </div>
 
-      <div class="grid-2">
+      <!-- TAB 1: REAL-TIME LICENSE CONTROL -->
+      <div id="viewLicenses">
         <div class="panel">
-          <h3>⬇ Descargas de Demo por Producto</h3>
-          <table>
-            <thead><tr><th>Producto</th><th>Descargas</th></tr></thead>
-            <tbody id="demoTable"></tbody>
-          </table>
+          <h3>Crear / Registrar Licencia PRO o Activar un HWID manualmente</h3>
+          <div class="form-grid">
+            <select id="nProd">
+              <option value="charttrading">ChartTrading PRO</option>
+              <option value="clipforge">ClipForge AI PRO</option>
+            </select>
+            <select id="nPlan">
+              <option value="monthly">Mensual PRO (+30 días)</option>
+              <option value="lifetime">Lifetime (Permanente)</option>
+              <option value="demo_3d">Demo (+3 días)</option>
+            </select>
+            <input type="text" id="nHwid" placeholder="HWID del cliente (opcional)" />
+            <input type="text" id="nKey" placeholder="Clave personalizada (vacío = autogenerar)" />
+            <input type="text" id="nNote" placeholder="Cliente / WhatsApp / Nota" />
+          </div>
+          <button onclick="createLicense()">Crear / Activar en D1</button>
+          <div id="licMsg"></div>
         </div>
+
         <div class="panel">
-          <h3>🌍 Visitas por País (Top 10)</h3>
-          <table>
-            <thead><tr><th>País</th><th>Visitas</th></tr></thead>
-            <tbody id="countryTable"></tbody>
-          </table>
+          <h3>Equipos Conectados y Licencias Activas (Activar / Desactivar en 1 Clic)</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Estado</th>
+                  <th>Producto</th>
+                  <th>HWID / Clave</th>
+                  <th>Plan / Vence (UTC)</th>
+                  <th>Última Conexión / País</th>
+                  <th>Nota</th>
+                  <th>Control en Vivo</th>
+                </tr>
+              </thead>
+              <tbody id="licensesTable"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <div class="panel">
-        <h3>🏆 Compras Completas Registradas</h3>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead><tr><th>Fecha (UTC)</th><th>Producto</th><th>Plan</th><th>Monto</th><th>Método</th><th>Clave Entregada</th><th>Nota</th></tr></thead>
-            <tbody id="salesTable"></tbody>
-          </table>
+      <!-- TAB 2: ANALYTICS & SALES -->
+      <div id="viewAnalytics" style="display:none;">
+        <div class="panel">
+          <h3>Registrar Compra Completa en Base de Datos</h3>
+          <div class="form-grid">
+            <select id="sProd">
+              <option value="charttrading">ChartTrading PRO</option>
+              <option value="clipforge">ClipForge AI PRO</option>
+            </select>
+            <select id="sPlan">
+              <option value="Lifetime License">Lifetime License</option>
+              <option value="Monthly PRO">Monthly PRO</option>
+            </select>
+            <input type="number" id="sAmount" placeholder="Monto USD" value="150" />
+            <select id="sMethod">
+              <option value="Binance Pay">Binance Pay</option>
+              <option value="Wallet Crypto">Wallet Crypto (USDT)</option>
+            </select>
+            <input type="text" id="sKey" placeholder="Clave entregada" />
+            <input type="text" id="sNote" placeholder="Cliente / WhatsApp" />
+          </div>
+          <button onclick="recordSale()">Guardar Compra en D1</button>
+          <div id="saleMsg"></div>
         </div>
-      </div>
 
-      <div class="panel">
-        <h3>⚡ Últimos 30 Eventos en Vivo (Visitas, Descargas, Pagos)</h3>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead><tr><th>Fecha (UTC)</th><th>Evento</th><th>Producto</th><th>Plan / Monto</th><th>País</th><th>Método</th></tr></thead>
-            <tbody id="eventsTable"></tbody>
-          </table>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Descargas de Demo por Producto</h3>
+            <table>
+              <thead><tr><th>Producto</th><th>Descargas</th></tr></thead>
+              <tbody id="demoTable"></tbody>
+            </table>
+          </div>
+          <div class="panel">
+            <h3>Visitas por País (Top 10)</h3>
+            <table>
+              <thead><tr><th>País</th><th>Visitas</th></tr></thead>
+              <tbody id="countryTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Compras Completas Registradas</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Fecha (UTC)</th><th>Producto</th><th>Plan</th><th>Monto</th><th>Método</th><th>Clave</th><th>Nota</th></tr></thead>
+              <tbody id="salesTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Últimos 30 Eventos en Vivo</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Fecha (UTC)</th><th>Evento</th><th>Producto</th><th>Plan / Monto</th><th>País</th><th>Método</th></tr></thead>
+              <tbody id="eventsTable"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -217,11 +317,18 @@
   <script>
     let ADMIN_KEY = sessionStorage.getItem("qe_admin_key") || "";
 
+    function switchTab(tab) {
+      document.getElementById("viewLicenses").style.display = tab === "licenses" ? "block" : "none";
+      document.getElementById("viewAnalytics").style.display = tab === "analytics" ? "block" : "none";
+      document.getElementById("tabLic").classList.toggle("active", tab === "licenses");
+      document.getElementById("tabStats").classList.toggle("active", tab === "analytics");
+    }
+
     async function doLogin() {
       const key = document.getElementById("adminKeyInput").value.trim();
       if (!key) return;
       ADMIN_KEY = key;
-      const ok = await loadStats();
+      const ok = await refreshAll();
       if (ok) {
         sessionStorage.setItem("qe_admin_key", key);
         document.getElementById("loginView").style.display = "none";
@@ -231,37 +338,114 @@
       }
     }
 
-    async function loadStats() {
-      const res = await fetch("/api/admin/stats", {
-        headers: { "X-Admin-Key": ADMIN_KEY }
-      });
-      if (!res.ok) return false;
-      const d = await res.json();
+    async function refreshAll() {
+      const [sRes, lRes] = await Promise.all([
+        fetch("/api/admin/stats", { headers: { "X-Admin-Key": ADMIN_KEY } }),
+        fetch("/api/admin/licenses", { headers: { "X-Admin-Key": ADMIN_KEY } })
+      ]);
+      if (!sRes.ok || !lRes.ok) return false;
+      const d = await sRes.json();
+      const l = await lRes.json();
+      renderStats(d, l.licenses || []);
+      renderLicenses(l.licenses || []);
+      return true;
+    }
+
+    function renderStats(d, licenses) {
+      const activePro = licenses.filter((x) => x.status === "active").length;
+      const activeDemo = licenses.filter((x) => x.status === "demo").length;
+      const suspended = licenses.filter((x) => x.status === "suspended").length;
 
       document.getElementById("kpiCards").innerHTML = `
         <div class="kpi"><div class="label">Visitas Totales</div><div class="val">${d.totals.visits}</div><div class="sub">Hoy: ${d.today.visits}</div></div>
-        <div class="kpi"><div class="label">Descargas de Demo</div><div class="val">${d.totals.demo_downloads}</div><div class="sub">Hoy: ${d.today.demo_downloads}</div></div>
-        <div class="kpi"><div class="label">Clics en Pagar</div><div class="val">${d.totals.checkout_opens}</div><div class="sub">Intenciones WhatsApp/Email: ${d.totals.purchase_intents}</div></div>
-        <div class="kpi"><div class="label">Compras Completas</div><div class="val">${d.sales_summary.count}</div><div class="sub">Ingresos: $${Number(d.sales_summary.revenue || 0).toFixed(2)} USD</div></div>
+        <div class="kpi"><div class="label">Descargas Demo</div><div class="val">${d.totals.demo_downloads}</div><div class="sub">Hoy: ${d.today.demo_downloads}</div></div>
+        <div class="kpi"><div class="label">Cuentas Conectadas</div><div class="val">${licenses.length}</div><div class="sub">PRO: ${activePro} · Demo: ${activeDemo} · Bloq: ${suspended}</div></div>
+        <div class="kpi"><div class="label">Clics en Pagar</div><div class="val">${d.totals.checkout_opens}</div><div class="sub">Intenciones: ${d.totals.purchase_intents}</div></div>
+        <div class="kpi"><div class="label">Compras Completas</div><div class="val">${d.sales_summary.count}</div><div class="sub">Total: $${Number(d.sales_summary.revenue || 0).toFixed(2)} USD</div></div>
       `;
 
       document.getElementById("demoTable").innerHTML = (d.demos_by_product || []).map((r) =>
         `<tr><td>${r.product_id || "-"}</td><td><strong>${r.cnt}</strong></td></tr>`
-      ).join("") || `<tr><td colspan="2" style="color:#64748b">Sin descargas aún</td></tr>`;
+      ).join("") || `<tr><td colspan="2" style="color:#687385">Sin descargas aún</td></tr>`;
 
       document.getElementById("countryTable").innerHTML = (d.visits_by_country || []).map((r) =>
-        `<tr><td>${r.country || "Desconocido"}</td><td><strong>${r.cnt}</strong></td></tr>`
-      ).join("") || `<tr><td colspan="2" style="color:#64748b">Sin visitas aún</td></tr>`;
+        `<tr><td>${r.country || "-"}</td><td><strong>${r.cnt}</strong></td></tr>`
+      ).join("") || `<tr><td colspan="2" style="color:#687385">Sin visitas aún</td></tr>`;
 
       document.getElementById("salesTable").innerHTML = (d.recent_sales || []).map((s) =>
         `<tr><td>${s.created_at}</td><td>${s.product_id}</td><td>${s.plan_label}</td><td style="color:#6ee7b7"><strong>$${s.amount_usd}</strong></td><td>${s.payment_method}</td><td><code>${s.license_key || "-"}</code></td><td>${s.customer_note || "-"}</td></tr>`
-      ).join("") || `<tr><td colspan="7" style="color:#64748b">Aún no hay compras completas registradas</td></tr>`;
+      ).join("") || `<tr><td colspan="7" style="color:#687385">Aún no hay compras registradas</td></tr>`;
 
       document.getElementById("eventsTable").innerHTML = (d.recent_events || []).map((e) =>
         `<tr><td>${e.created_at}</td><td><strong>${e.event_type}</strong></td><td>${e.product_id || "-"}</td><td>${e.plan_id || "-"} ${e.amount_usd ? "($" + e.amount_usd + ")" : ""}</td><td>${e.country || "-"}</td><td>${e.method || "-"}</td></tr>`
-      ).join("") || `<tr><td colspan="6" style="color:#64748b">Sin eventos aún</td></tr>`;
+      ).join("") || `<tr><td colspan="6" style="color:#687385">Sin eventos aún</td></tr>`;
+    }
 
-      return true;
+    function renderLicenses(list) {
+      document.getElementById("licensesTable").innerHTML = list.map((lic) => {
+        const cls = lic.status === "active" ? "st-active" : lic.status === "suspended" ? "st-suspended" : "st-demo";
+        const expText = lic.plan === "lifetime" ? "Permanente" : (lic.expires_at ? lic.expires_at.replace("T", " ").slice(0, 16) : "-");
+        return `
+          <tr>
+            <td><span class="st-pill ${cls}">${lic.status}</span></td>
+            <td>${lic.product_id}<br><span style="color:#687385;font-size:0.74rem">${lic.app_version || ""}</span></td>
+            <td>
+              <div><code>${lic.hwid || "(sin PC aún)"}</code></div>
+              ${lic.license_key ? `<div style="margin-top:2px"><code style="color:#6ee7b7">${lic.license_key}</code></div>` : ""}
+            </td>
+            <td><strong>${lic.plan}</strong><br><span style="color:#8b95a5;font-size:0.76rem">${expText}</span></td>
+            <td>${(lic.last_seen || "").replace("T", " ").slice(0, 16)}<br><span style="color:#687385;font-size:0.74rem">${lic.country || "-"}</span></td>
+            <td>${lic.customer_note || "-"}</td>
+            <td>
+              <div class="actions-cell">
+                ${lic.status !== "suspended"
+                  ? `<button class="btn-sm btn-red" onclick="licAction(${lic.id}, 'suspend')">Desactivar</button>`
+                  : `<button class="btn-sm btn-green" onclick="licAction(${lic.id}, 'reactivate')">Reactivar</button>`}
+                <button class="btn-sm btn-green" onclick="licAction(${lic.id}, 'activate_30d')">+30d PRO</button>
+                <button class="btn-sm btn-cyan" onclick="licAction(${lic.id}, 'activate_lifetime')">Lifetime</button>
+                <button class="btn-sm btn-amber" onclick="licAction(${lic.id}, 'extend_demo_3d')">+3d Demo</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="7" style="color:#687385">Aún no se ha conectado ningún equipo. Cuando alguien abra la Demo o actives una licencia aparecerá aquí en tiempo real.</td></tr>`;
+    }
+
+    async function licAction(id, action) {
+      const res = await fetch("/api/admin/license/action", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Key": ADMIN_KEY },
+        body: JSON.stringify({ id, action })
+      });
+      if (res.ok) refreshAll();
+    }
+
+    async function createLicense() {
+      const msg = document.getElementById("licMsg");
+      const body = {
+        product_id: document.getElementById("nProd").value,
+        plan: document.getElementById("nPlan").value,
+        hwid: document.getElementById("nHwid").value.trim().toUpperCase() || null,
+        license_key: document.getElementById("nKey").value.trim().toUpperCase() || null,
+        customer_note: document.getElementById("nNote").value.trim()
+      };
+      const res = await fetch("/api/admin/license/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Key": ADMIN_KEY },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (res.ok) {
+        msg.className = "ok";
+        msg.innerHTML = `Licencia creada en D1: <code>${data.license_key || data.hwid}</code> (${data.plan})`;
+        document.getElementById("nHwid").value = "";
+        document.getElementById("nKey").value = "";
+        document.getElementById("nNote").value = "";
+        refreshAll();
+      } else {
+        msg.className = "err";
+        msg.textContent = data.error || "Error al crear licencia.";
+      }
     }
 
     async function recordSale() {
@@ -281,18 +465,18 @@
       });
       if (res.ok) {
         msgEl.className = "ok";
-        msgEl.textContent = "✅ Venta guardada en Cloudflare D1.";
+        msgEl.textContent = "Compra guardada en Cloudflare D1.";
         document.getElementById("sKey").value = "";
         document.getElementById("sNote").value = "";
-        loadStats();
+        refreshAll();
       } else {
         msgEl.className = "err";
-        msgEl.textContent = "Error al guardar la venta.";
+        msgEl.textContent = "Error al guardar.";
       }
     }
 
     if (ADMIN_KEY) {
-      loadStats().then((ok) => {
+      refreshAll().then((ok) => {
         if (ok) {
           document.getElementById("loginView").style.display = "none";
           document.getElementById("dashView").style.display = "block";
