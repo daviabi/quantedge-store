@@ -5,10 +5,10 @@
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QuantEdge Labs — Trading Desktop Software for Windows</title>
-  <meta name="description" content="ChartTrading PRO for MetaTrader 5, Binary Options PRO for IQ Option & Quotex, and native Windows desktop software. Free 3-day demo built in." />
+  <meta name="description" content="ChartTrading PRO for MetaTrader 5, Binary Options PRO for IQ Option & Quotex, and native Windows desktop software." />
   <link rel="icon" type="image/jpeg" href="img/charttrading_logo.jpg" />
   <meta property="og:title" content="QuantEdge Labs — Trading Desktop Software" />
-  <meta property="og:description" content="Native Windows trading terminal for MetaTrader 5 with 1-Click execution, unlimited 20x Bar Replay & Rust backtesting." />
+  <meta property="og:description" content="Native Windows trading terminal for MetaTrader 5 with 1-Click execution, 20x Bar Replay & Rust backtesting." />
   <meta property="og:image" content="img/charttrading_hero.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,6 +26,7 @@
       --text-3: #727e91;
       --accent: #10b981;
       --accent-hover: #22c993;
+      --accent-tint: #6ee7b7;
       --accent-soft: rgba(16, 185, 129, 0.12);
       --accent-border: rgba(16, 185, 129, 0.38);
       --radius: 18px;
@@ -42,12 +43,11 @@
       overflow-x: hidden;
     }
 
-    /* Subtle natural top light (like a real studio dark page, zero loud neon blobs) */
     .ambient-top {
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: radial-gradient(ellipse 75% 42% at 50% -8%, rgba(255, 255, 255, 0.045), transparent 65%);
+      background: radial-gradient(ellipse 75% 42% at 50% -6%, rgba(16, 185, 129, 0.075), transparent 62%);
       pointer-events: none;
     }
 
@@ -63,7 +63,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(9, 11, 16, 0.86);
+      background: rgba(9, 11, 16, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -96,7 +96,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 30px;
     }
     .nav-links a, .nav-drop-btn {
       color: var(--text-2);
@@ -220,35 +220,165 @@
       color: #090b10;
     }
 
-    /* Hero — Bold Human Inter Typography, Centered Presence, ZERO Tiny Mono Text */
+    /* Hero: Slightly more refined title with subtle emerald highlight + AUTO CAROUSEL FIRST + BUTTONS BELOW */
     .hero {
-      padding: 74px 0 64px;
+      padding: 56px 0 60px;
       text-align: center;
     }
     .hero h1 {
-      font-size: clamp(2.4rem, 4.8vw, 3.7rem);
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      color: #ffffff;
-      max-width: 860px;
-      margin: 0 auto 20px;
-      min-height: 2.2em;
+      font-size: clamp(2rem, 3.85vw, 3.05rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #f8fafc;
+      max-width: 780px;
+      margin: 0 auto 14px;
+      min-height: 2.25em;
+    }
+    .hero h1 .hl {
+      color: var(--accent-tint);
     }
     .hero p.lead {
-      font-size: clamp(1.04rem, 1.5vw, 1.2rem);
+      font-size: clamp(0.98rem, 1.35vw, 1.12rem);
       color: var(--text-2);
-      max-width: 680px;
-      margin: 0 auto 32px;
+      max-width: 650px;
+      margin: 0 auto 30px;
       line-height: 1.6;
-      min-height: 3.3em;
+      min-height: 3.2em;
     }
+
+    /* Auto-playing Software Showcase Carousel */
+    .carousel-shell {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto 28px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 30px 85px rgba(0, 0, 0, 0.65);
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .carousel-slide {
+      min-width: 100%;
+      position: relative;
+      cursor: pointer;
+      background: #06080d;
+    }
+    .carousel-slide img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .carousel-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(180deg, rgba(9, 11, 16, 0) 0%, rgba(9, 11, 16, 0.88) 55%, rgba(9, 11, 16, 0.96) 100%);
+      padding: 46px 26px 20px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+    }
+    .slide-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .slide-info img {
+      width: 44px;
+      height: 44px;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .slide-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .slide-desc {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    .slide-cta {
+      flex-shrink: 0;
+      padding: 8px 15px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      transition: background 0.15s;
+    }
+    .carousel-slide:hover .slide-cta {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #04130d;
+    }
+    .car-arrow {
+      position: absolute;
+      top: 46%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(9, 11, 16, 0.68);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      z-index: 5;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .car-arrow:hover {
+      background: rgba(16, 185, 129, 0.85);
+      border-color: var(--accent);
+      color: #04130d;
+    }
+    .car-prev { left: 14px; }
+    .car-next { right: 14px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .car-dot {
+      height: 8px;
+      width: 24px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .car-dot.active {
+      width: 44px;
+      background: var(--accent);
+    }
+
+    /* Buttons BELOW Carousel */
     .hero-ctas {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 14px;
-      margin-bottom: 44px;
+      margin-bottom: 30px;
     }
 
     .btn {
@@ -287,30 +417,12 @@
       border-color: rgba(255, 255, 255, 0.3);
     }
 
-    /* Clean Large Product Preview Frame in Hero */
-    .hero-preview {
-      max-width: 980px;
-      margin: 0 auto 32px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
-      cursor: zoom-in;
-    }
-    .hero-preview img {
-      width: 100%;
-      display: block;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-    }
-
     .hero-points {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 14px 32px;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       font-weight: 500;
       color: #cbd5e1;
     }
@@ -323,24 +435,24 @@
 
     /* Sections */
     .section {
-      padding: 76px 0;
+      padding: 74px 0;
       border-top: 1px solid var(--border);
     }
     .section-head {
       text-align: center;
-      margin-bottom: 44px;
+      margin-bottom: 42px;
     }
     .section-head h2 {
-      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      font-size: clamp(1.8rem, 3vw, 2.45rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       color: #ffffff;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .section-head p {
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       color: var(--text-2);
-      max-width: 640px;
+      max-width: 620px;
       margin: 0 auto;
     }
 
@@ -351,7 +463,7 @@
       border-radius: 22px;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
+      grid-template-columns: 1.06fr 1fr;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
     }
     .product-media {
@@ -368,7 +480,7 @@
       overflow: hidden;
       border: 1px solid var(--border);
       background: #06080d;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9;
       cursor: zoom-in;
     }
     .media-stage img {
@@ -380,8 +492,8 @@
     .media-footer {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .view-tabs {
@@ -389,27 +501,25 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 3px;
+      padding: 4px;
+      gap: 4px;
     }
     .view-tab {
       border: none;
       background: transparent;
-      color: var(--text-3);
+      color: var(--text-2);
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 6px 14px;
+      padding: 7px 14px;
       border-radius: 7px;
       cursor: pointer;
+      transition: all 0.15s;
     }
+    .view-tab:hover { color: #ffffff; }
     .view-tab.active {
       background: var(--surface-hover);
       color: #ffffff;
-    }
-    .spec-text {
-      font-size: 0.86rem;
-      color: var(--text-2);
-      font-weight: 500;
     }
 
     .product-body {
@@ -434,7 +544,7 @@
       flex-shrink: 0;
     }
     .product-title {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 800;
       letter-spacing: -0.025em;
       color: #ffffff;
@@ -442,7 +552,7 @@
     }
     .product-cat {
       font-size: 0.88rem;
-      color: var(--accent);
+      color: var(--accent-tint);
       font-weight: 600;
       margin-top: 2px;
     }
@@ -510,7 +620,7 @@
     .plan-tag {
       font-size: 0.74rem;
       font-weight: 700;
-      color: #6ee7b7;
+      color: var(--accent-tint);
       background: var(--accent-soft);
       padding: 3px 8px;
       border-radius: 6px;
@@ -542,43 +652,6 @@
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
-    .demo-note {
-      font-size: 0.84rem;
-      color: var(--text-3);
-      margin-top: 10px;
-      text-align: center;
-    }
-
-    /* Comparison Table */
-    .compare-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-    }
-    .compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.94rem;
-    }
-    .compare-table th, .compare-table td {
-      padding: 16px 22px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-    .compare-table tr:last-child td { border-bottom: none; }
-    .compare-table th {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-2);
-      background: #0d1018;
-    }
-    .compare-table td.col-us {
-      color: #ffffff;
-      font-weight: 600;
-      background: rgba(16, 185, 129, 0.05);
-    }
-    .compare-table td.col-them { color: var(--text-3); }
 
     /* Steps */
     .steps-grid {
@@ -598,7 +671,7 @@
       border-radius: 11px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      color: #6ee7b7;
+      color: var(--accent-tint);
       font-weight: 800;
       font-size: 1.05rem;
       display: flex;
@@ -704,10 +777,22 @@
     .footer-links a {
       color: var(--text-2);
       text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
+      font-size: 0.94rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.15s;
     }
-    .footer-links a:hover { color: #ffffff; }
+    .footer-links a:hover {
+      color: #ffffff;
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
     .footer-legal {
       font-size: 0.82rem;
       color: var(--text-3);
@@ -886,9 +971,12 @@
       .nav-links { display: none; }
       .mobile-sw-btn { display: inline-flex; align-items: center; gap: 5px; }
     }
-    @media (max-width: 560px) {
+    @media (max-width: 620px) {
       .plans-grid, .cta-group { grid-template-columns: 1fr; }
       .product-body, .product-media { padding: 20px; }
+      .carousel-caption { flex-direction: column; align-items: flex-start; padding: 24px 16px 14px; }
+      .slide-cta { display: none; }
+      .car-arrow { width: 34px; height: 34px; }
     }
   </style>
 </head>
@@ -905,7 +993,6 @@
 
       <nav class="nav-links">
         <a href="#trading-suite" onclick="showMainTrading(false)" data-i18n="navTrading">ChartTrading PRO</a>
-        <a href="#comparison" onclick="showMainTrading(false)" data-i18n="navCompare">Why Local</a>
 
         <!-- Dropdown: More Software -->
         <div class="nav-dropdown" id="softwareDropdown">
@@ -935,31 +1022,40 @@
     </div>
   </header>
 
-  <!-- MAIN HOME VIEW: 100% FOCUSED ON CHARTTRADING PRO -->
+  <!-- MAIN HOME VIEW -->
   <main id="mainTradingView">
     <section class="hero">
       <div class="container">
-        <h1 data-i18n="heroTitle">Trade, Backtest and Execute Faster on MetaTrader 5.</h1>
+        <h1 id="heroTitleHtml"></h1>
         <p class="lead" data-i18n="heroLead">
-          A native Windows trading desk with 1-click order control, unlimited 20x Bar Replay, and Rust quantitative backtesting—running locally on your PC with zero monthly web subscriptions.
+          A native Windows trading desk with 1-click order control, unlimited 20x Bar Replay, and Rust quantitative backtesting—running locally on your PC.
         </p>
 
+        <!-- AUTO-MOVING CAROUSEL FIRST (Showcasing all QuantEdge Labs software) -->
+        <div class="carousel-shell" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()">
+          <div class="carousel-track" id="carouselTrack"></div>
+          <button type="button" class="car-arrow car-prev" onclick="moveCarousel(-1)" aria-label="Previous">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="car-arrow car-next" onclick="moveCarousel(1)" aria-label="Next">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <div class="carousel-dots" id="carouselDots"></div>
+
+        <!-- ACTION BUTTONS BELOW THE CAROUSEL -->
         <div class="hero-ctas">
           <a href="/go/charttrading" id="heroDemoBtn" class="btn btn-primary">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span data-i18n="heroCtaDemo">Download Free 3-Day Demo</span>
+            <span data-i18n="btnDemo">Download Demo</span>
           </a>
           <a href="#trading-suite" class="btn btn-outline" data-i18n="heroCtaPrice">See Pricing &amp; Features</a>
-        </div>
-
-        <div class="hero-preview" onclick="openLightbox('img/charttrading_hero.jpg')">
-          <img src="img/charttrading_hero.jpg" alt="ChartTrading PRO Windows Trading Terminal" />
         </div>
 
         <div class="hero-points">
           <span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
-            <span data-i18n="hp1">Windows 10 &amp; 11 (64-bit)</span>
+            <span data-i18n="hp1">Windows 10 &amp; 11</span>
           </span>
           <span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
@@ -967,7 +1063,7 @@
           </span>
           <span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
-            <span data-i18n="hp3">Full 3-Day Free Demo Included</span>
+            <span data-i18n="hp3">100% Local Desktop Software</span>
           </span>
           <span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
@@ -982,22 +1078,9 @@
       <div class="container">
         <div class="section-head">
           <h2 data-i18n="tradingTitle">ChartTrading PRO v2.6</h2>
-          <p data-i18n="tradingSub">Download the Windows terminal, connect it to your MetaTrader 5, and try every feature free for 3 days before you decide.</p>
+          <p data-i18n="tradingSub">Download the Windows terminal, connect it to your MetaTrader 5, and try every feature on your own PC.</p>
         </div>
         <div id="tradingContainer"></div>
-      </div>
-    </section>
-
-    <!-- Why Local Desktop -->
-    <section class="section" id="comparison">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="cmpTitle">Why Traders Switch to Local Desktop Software</h2>
-          <p data-i18n="cmpSub">Web replay services charge $35 to $60 every month and still cannot execute orders on your broker.</p>
-        </div>
-        <div class="compare-box">
-          <table class="compare-table" id="compareTable"></table>
-        </div>
       </div>
     </section>
 
@@ -1006,13 +1089,13 @@
       <div class="container">
         <div class="section-head">
           <h2 data-i18n="howTitle">Try First. Activate Only When Ready.</h2>
-          <p data-i18n="howSub">No sign-up walls and no card required to test the full 3-day demo on your PC.</p>
+          <p data-i18n="howSub">Simple setup directly on your Windows PC with no sign-up walls.</p>
         </div>
         <div class="steps-grid">
           <div class="step-card">
             <div class="step-num">1</div>
-            <h3 data-i18n="s1t">Download the 3-Day Demo</h3>
-            <p data-i18n="s1d">Download the official Windows ZIP, extract the folder, and open the app. Your 3-day full trial starts right away.</p>
+            <h3 data-i18n="s1t">Download the Demo</h3>
+            <p data-i18n="s1d">Download the desktop package, extract the folder, and open the app right away on Windows.</p>
           </div>
           <div class="step-card">
             <div class="step-num">2</div>
@@ -1022,7 +1105,7 @@
           <div class="step-card">
             <div class="step-num">3</div>
             <h3 data-i18n="s3t">Unlock PRO in Seconds</h3>
-            <p data-i18n="s3d">Pick Monthly ($10) or Lifetime ($150), click Payment Method, and activate your license key or remote access immediately.</p>
+            <p data-i18n="s3d">Pick Monthly ($10) or Lifetime ($150), click Buy PRO, and activate your license key or remote access immediately.</p>
           </div>
         </div>
       </div>
@@ -1058,7 +1141,7 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Footer (WhatsApp Support ONLY, no email) -->
   <footer>
     <div class="container">
       <div class="footer-top">
@@ -1074,7 +1157,7 @@
     </div>
   </footer>
 
-  <!-- Payment Method Modal -->
+  <!-- Payment Method Modal (WhatsApp only, Binance Pay + Crypto Wallet) -->
   <div class="modal-bg" id="checkoutModal" onclick="if(event.target===this) closeCheckout()">
     <div class="modal-box">
       <button type="button" class="modal-x" onclick="closeCheckout()" aria-label="Close">×</button>
@@ -1106,157 +1189,115 @@
     const I18N = {
       en: {
         navTrading: "ChartTrading PRO",
-        navCompare: "Why Local",
         navMore: "More Software",
         navFaq: "FAQ",
         dropHeader: "Available Software",
         backMain: "Back to ChartTrading PRO",
-        heroTitle: "Trade, Backtest and Execute Faster on MetaTrader 5.",
-        heroLead: "A native Windows trading desk with 1-click order control, unlimited 20x Bar Replay, and Rust quantitative backtesting—running locally on your PC with zero monthly web subscriptions.",
-        heroCtaDemo: "Download Free 3-Day Demo",
+        heroTitleHtml: `Trade, Backtest and Execute Faster on <span class="hl">MetaTrader 5</span>.`,
+        heroLead: "A native Windows trading desk with 1-click order control, unlimited 20x Bar Replay, and Rust quantitative backtesting—running locally on your PC.",
         heroCtaPrice: "See Pricing & Features",
-        hp1: "Windows 10 & 11 (64-bit)",
+        slideViewBtn: "View Software →",
+        hp1: "Windows 10 & 11",
         hp2: "Direct MetaTrader 5 Connection",
-        hp3: "Full 3-Day Free Demo Included",
+        hp3: "100% Local Desktop Software",
         hp4: "Instant License Activation",
         tradingTitle: "ChartTrading PRO v2.6",
-        tradingSub: "Download the Windows terminal, connect it to your MetaTrader 5, and try every feature free for 3 days before you decide.",
-        cmpTitle: "Why Traders Switch to Local Desktop Software",
-        cmpSub: "Web replay services charge $35 to $60 every month and still cannot execute orders on your broker.",
+        tradingSub: "Download the Windows terminal, connect it to your MetaTrader 5, and try every feature on your own PC.",
         howTitle: "Try First. Activate Only When Ready.",
-        howSub: "No sign-up walls and no card required to test the full 3-day demo on your PC.",
-        s1t: "Download the 3-Day Demo",
-        s1d: "Download the official Windows ZIP, extract the folder, and open the app. Your 3-day full trial starts right away.",
+        howSub: "Simple setup directly on your Windows PC with no sign-up walls.",
+        s1t: "Download the Demo",
+        s1d: "Download the desktop package, extract the folder, and open the app right away on Windows.",
         s2t: "Test on Your Own MetaTrader 5",
         s2d: "Run 20x Bar Replay sessions, manage live orders with 1 click, and test strategies with the Rust backtesting engine.",
         s3t: "Unlock PRO in Seconds",
-        s3d: "Pick Monthly ($10) or Lifetime ($150), click Payment Method, and activate your license key or remote access immediately.",
+        s3d: "Pick Monthly ($10) or Lifetime ($150), click Buy PRO, and activate your license key or remote access immediately.",
         faqTitle: "Frequently Asked Questions",
         legal: "© 2026 QuantEdge Labs. All desktop trading tools are independent technical charting, execution workflow, and quantitative analysis utilities for Windows. They do not provide financial advice, trading signals, or guaranteed returns.",
-        btnDemo: "Download 3-Day Demo",
-        btnReqDemo: "Request Demo Access",
-        btnPay: "Payment Method",
-        demoFoot: "Official Windows ZIP · 3-day full trial built in",
-        demoReqFoot: "Direct Windows delivery · Setup & license support included",
-        view1: "Main View",
-        view2: "Workspace",
+        btnDemo: "Download Demo",
+        btnBuy: "Buy PRO",
         modalTitle: "Payment Method",
         modalSub: "Direct checkout with fast PRO license activation.",
         copyBtn: "Copy",
         copiedBtn: "Copied",
         availTitle: "Available Payment Options",
-        availDesc: "Request our official Binance Pay ID or Crypto Wallet Network details below. Right after confirmation, we deliver your PRO key or activate your PC remotely.",
-        afterPayHint: "Send the exact USD total above, then message your confirmation or transaction hash via WhatsApp or Email for immediate activation.",
+        availDesc: "Click below to receive our official Binance Pay ID or Crypto Wallet details on WhatsApp. Right after confirmation, we activate your PRO license immediately.",
+        afterPayHint: "Send the exact USD total above, then message your confirmation or transaction hash on WhatsApp for immediate activation.",
         btnWaOrder: "Continue on WhatsApp to Pay",
         btnWaPaid: "Send Confirmation on WhatsApp",
-        btnEmailOrder: "Request Payment Details via Email",
-        btnEmailPaid: "Send Confirmation via Email",
         supportWa: "WhatsApp Support",
-        supportEmail: "Email Support",
-        compare: {
-          head: ["Feature", "QuantEdge Desktop (Local)", "Web Replay Platforms"],
-          rows: [
-            ["Direct MetaTrader 5 live execution", "Built in (1-Click + draggable SL/TP)", "Not supported (simulation only)"],
-            ["20x Bar Replay & local history", "Unlimited sessions on your PC", "Capped or $35–$60 every month"],
-            ["Quantitative Rust Backtester", "NautilusTrader + 3D Monte Carlo", "Basic win-rate stats only"],
-            ["Pricing", "$10/month or $150 Lifetime", "Recurring subscription only"],
-            ["Free trial", "Full 3-day demo, no sign-up", "Credit card required up front"]
-          ]
-        },
         faqs: [
           {
-            q: "How does the 3-day free demo work?",
-            a: "The Windows package includes a full-featured 3-day trial built into the app. Unzip, open it, and test without registering or entering a card. After 3 days it locks automatically until you activate a PRO license."
+            q: "How does the free demo work?",
+            a: "The Windows package includes a built-in full-featured demo so you can test the terminal directly on your PC before purchasing. When the trial ends, simply activate your PRO license key to keep using it."
           },
           {
             q: "Why does Windows SmartScreen show a blue prompt the first time?",
-            a: "Independent native Windows builds without an expensive corporate EV certificate trigger SmartScreen on first launch. Click 'More info' and then 'Run anyway'. Everything runs locally and never asks for your broker passwords."
+            a: "Independent native Windows builds trigger SmartScreen on first launch. Click 'More info' and then 'Run anyway'. Everything runs locally and never asks for your broker passwords."
           },
           {
             q: "How do I pay and receive my PRO license?",
-            a: "Choose Monthly or Lifetime and click 'Payment Method' to see our direct payment details. Once you send your confirmation via WhatsApp or Email, we immediately deliver your personal license key or unlock your device remotely."
+            a: "Choose Monthly or Lifetime and click 'Buy PRO' to open our Payment Method options. Once you send your confirmation on WhatsApp, we deliver your personal license key or activate your PC remotely right away."
           },
           {
-            q: "Do I need to pay extra monthly data feeds or external APIs?",
-            a: "No. ChartTrading PRO connects directly to your local MetaTrader 5 terminal, Binary Options PRO connects directly to your IQ Option or Quotex session, and ClipForge AI PRO renders locally on your PC."
+            q: "Does the software run locally on my computer?",
+            a: "Yes. ChartTrading PRO connects directly to your local MetaTrader 5 terminal, Binary Options PRO connects directly to IQ Option or Quotex, and ClipForge AI PRO processes video locally on your PC."
           }
         ]
       },
       es: {
         navTrading: "ChartTrading PRO",
-        navCompare: "Por Qué Local",
         navMore: "Más Software",
         navFaq: "Preguntas",
         dropHeader: "Software Disponible",
         backMain: "Volver a ChartTrading PRO",
-        heroTitle: "Opera, Haz Backtest y Ejecuta Más Rápido en MetaTrader 5.",
-        heroLead: "Terminal nativa para Windows con ejecución 1-Clic, Bar Replay 20x ilimitado y backtesting cuantitativo en Rust—corriendo 100% local en tu PC sin suscripciones web mensuales.",
-        heroCtaDemo: "Descargar Demo Gratis (3 Días)",
+        heroTitleHtml: `Opera, Haz Backtest y Ejecuta Más Rápido en <span class="hl">MetaTrader 5</span>.`,
+        heroLead: "Terminal nativa para Windows con ejecución 1-Clic, Bar Replay 20x ilimitado y backtesting cuantitativo en Rust—corriendo 100% local en tu PC.",
         heroCtaPrice: "Ver Precios y Funciones",
-        hp1: "Windows 10 y 11 (64-bit)",
+        slideViewBtn: "Ver Software →",
+        hp1: "Windows 10 y 11",
         hp2: "Conexión Directa a MetaTrader 5",
-        hp3: "Demo Completa Gratis de 3 Días",
+        hp3: "Software de Escritorio 100% Local",
         hp4: "Activación Inmediata de Licencia",
         tradingTitle: "ChartTrading PRO v2.6",
-        tradingSub: "Descarga la terminal para Windows, conéctala a tu MetaTrader 5 y prueba todas las funciones gratis durante 3 días antes de decidir.",
-        cmpTitle: "Por Qué los Traders Cambian a Software Local",
-        cmpSub: "Las plataformas web de replay cobran entre $35 y $60 todos los meses y ni siquiera pueden ejecutar en tu broker.",
+        tradingSub: "Descarga la terminal para Windows, conéctala a tu MetaTrader 5 y prueba todas las funciones directamente en tu PC.",
         howTitle: "Prueba Primero. Activa Solo Cuando Quieras.",
-        howSub: "Sin registros ni tarjeta de crédito para probar la demo completa de 3 días en tu computadora.",
-        s1t: "Descarga la Demo de 3 Días",
-        s1d: "Descarga el archivo ZIP oficial para Windows, descomprime la carpeta y abre el programa. Tu prueba de 3 días inicia sola.",
+        howSub: "Instalación directa en tu PC Windows sin registros molestos.",
+        s1t: "Descarga la Demo",
+        s1d: "Descarga el paquete de escritorio, descomprime la carpeta y abre el programa de inmediato en Windows.",
         s2t: "Pruébalo en Tu Propio MetaTrader 5",
         s2d: "Haz sesiones de Bar Replay 20x, gestiona órdenes en vivo con 1 clic y evalúa estrategias con el motor en Rust.",
         s3t: "Desbloquea PRO en Segundos",
-        s3d: "Elige Mensual ($10) o Lifetime ($150), pulsa Método de Pago y activa tu licencia con clave o activación remota al instante.",
+        s3d: "Elige Mensual ($10) o Lifetime ($150), pulsa Comprar PRO y activa tu licencia con clave o activación remota al instante.",
         faqTitle: "Preguntas Frecuentes",
         legal: "© 2026 QuantEdge Labs. Todas las herramientas de escritorio son utilidades independientes de gráficos, ejecución y análisis cuantitativo para Windows. No ofrecen asesoría financiera, señales ni rendimientos garantizados.",
-        btnDemo: "Descargar Demo 3 Días",
-        btnReqDemo: "Solicitar Demo Gratis",
-        btnPay: "Método de Pago",
-        demoFoot: "ZIP oficial para Windows · Prueba completa de 3 días incluida",
-        demoReqFoot: "Entrega directa para Windows · Soporte de instalación incluido",
-        view1: "Vista Principal",
-        view2: "Espacio de Trabajo",
+        btnDemo: "Descargar Demo",
+        btnBuy: "Comprar PRO",
         modalTitle: "Método de Pago",
         modalSub: "Pago directo con activación rápida de tu licencia PRO.",
         copyBtn: "Copiar",
         copiedBtn: "Copiado",
         availTitle: "Opciones de Pago Disponibles",
-        availDesc: "Solicita abajo nuestros datos oficiales de Binance Pay o Red de Billetera Crypto. Apenas confirmes el pago, te enviamos tu clave PRO o activamos tu equipo de forma remota.",
-        afterPayHint: "Envía el monto exacto en USD indicado arriba y compártenos tu comprobante o hash por WhatsApp o Correo para activar tu licencia de inmediato.",
+        availDesc: "Toca abajo para recibir nuestros datos oficiales de Binance Pay o Billetera Crypto por WhatsApp. Apenas confirmes el pago, activamos tu licencia PRO de inmediato.",
+        afterPayHint: "Envía el monto exacto en USD indicado arriba y compártenos tu comprobante o hash por WhatsApp para activar tu licencia al instante.",
         btnWaOrder: "Continuar por WhatsApp para Pagar",
         btnWaPaid: "Enviar Comprobante por WhatsApp",
-        btnEmailOrder: "Solicitar Datos de Pago por Correo",
-        btnEmailPaid: "Enviar Comprobante por Correo",
         supportWa: "Soporte WhatsApp",
-        supportEmail: "Soporte Correo",
-        compare: {
-          head: ["Característica", "QuantEdge Desktop (Local)", "Plataformas Web de Replay"],
-          rows: [
-            ["Ejecución en vivo en MetaTrader 5", "Integrada (1-Clic + SL/TP arrastrable)", "No disponible (solo simulador)"],
-            ["Bar Replay 20x e historial local", "Sesiones ilimitadas en tu PC", "Limitado o $35–$60 cada mes"],
-            ["Backtester cuantitativo en Rust", "NautilusTrader + Monte Carlo 3D", "Solo estadísticas básicas"],
-            ["Precio", "$10/mes o $150 pago único", "Solo suscripción mensual obligatoria"],
-            ["Prueba gratuita", "Demo completa de 3 días sin registro", "Exigen tarjeta por adelantado"]
-          ]
-        },
         faqs: [
           {
-            q: "¿Cómo funciona la demo gratuita de 3 días?",
-            a: "El paquete de Windows incluye 3 días completos de prueba dentro del mismo programa. Descomprimes, abres y pruebas sin registrarte ni ingresar tarjeta. Al vencer los 3 días se bloquea automáticamente hasta activar tu licencia PRO."
+            q: "¿Cómo funciona la versión demo?",
+            a: "El paquete de Windows trae una prueba completa incluida para que evalúes la terminal en tu propia computadora antes de pagar. Al finalizar la prueba, solo ingresas tu clave PRO para seguir operando."
           },
           {
             q: "¿Por qué Windows SmartScreen muestra un aviso azul la primera vez?",
-            a: "Los ejecutables independientes de Windows sin un certificado corporativo EV costoso muestran ese aviso al inicio. Haz clic en 'Más información' y luego en 'Ejecutar de todas formas'. Todo corre local y nunca pide contraseñas de tu broker."
+            a: "Los ejecutables independientes de Windows muestran ese aviso la primera vez que se abren. Haz clic en 'Más información' y luego en 'Ejecutar de todas formas'. Todo corre local y nunca pide contraseñas de tu broker."
           },
           {
             q: "¿Cómo realizo el pago y recibo mi licencia PRO?",
-            a: "Elige Mensual o Lifetime y pulsa 'Método de Pago' para ver los datos directos. Apenas nos mandes tu comprobante por WhatsApp o Correo, te entregamos tu clave personal o desbloqueamos tu equipo de forma remota."
+            a: "Elige Mensual o Lifetime y pulsa 'Comprar PRO' para ver las opciones de pago. Apenas envíes tu comprobante por WhatsApp, te entregamos tu clave personal o desbloqueamos tu equipo de forma remota al instante."
           },
           {
-            q: "¿Necesito pagar suscripciones mensuales de datos o APIs externas?",
-            a: "No. ChartTrading PRO se conecta directo a tu MetaTrader 5 local, Binary Options PRO trabaja directo con tu sesión de IQ Option o Quotex, y ClipForge AI PRO procesa todo localmente en tu PC."
+            q: "¿El software corre de forma local en mi computadora?",
+            a: "Sí. ChartTrading PRO se conecta directo a tu MetaTrader 5 local, Binary Options PRO trabaja directo con IQ Option o Quotex, y ClipForge AI PRO procesa video localmente en tu PC."
           }
         ]
       }
@@ -1267,6 +1308,10 @@
     const selectedPlans = {};
     const activeViews = {};
     let currentModalState = null;
+
+    // Carousel state
+    let carouselIdx = 0;
+    let carouselTimer = null;
 
     function trackEvent(eventType, payload = {}) {
       if (window.location.protocol === "file:") return;
@@ -1285,13 +1330,99 @@
       if (product.demoRequestOnly || !product.downloadUrl) {
         const msg = currentLang === "es"
           ? `Hola QuantEdge Labs! Quiero probar la Demo de ${product.name} para Windows.`
-          : `Hi QuantEdge Labs! I would like to request the Windows Demo for ${product.name}.`;
+          : `Hi QuantEdge Labs! I would like to download the Demo for ${product.name}.`;
         return `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(msg)}`;
       }
       if (window.location.protocol === "file:") return product.downloadUrl;
       return `/go/${product.id}`;
     }
 
+    // Carousel logic
+    function renderCarousel() {
+      const cfg = window.QUANTEDGE_CONFIG;
+      const t = I18N[currentLang];
+      const track = document.getElementById("carouselTrack");
+      const dots = document.getElementById("carouselDots");
+
+      track.innerHTML = cfg.products.map((p) => {
+        const desc = currentLang === "es" ? p.carouselDescEs : p.carouselDescEn;
+        return `
+          <div class="carousel-slide" onclick="onCarouselClick('${p.id}')">
+            <img src="${p.hero}" alt="${p.name}" />
+            <div class="carousel-caption">
+              <div class="slide-info">
+                <img src="${p.logo}" alt="${p.name}" />
+                <div>
+                  <div class="slide-title">${p.name}</div>
+                  <div class="slide-desc">${desc}</div>
+                </div>
+              </div>
+              <span class="slide-cta">${t.slideViewBtn}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      dots.innerHTML = cfg.products.map((p, idx) => `
+        <button type="button" class="car-dot ${idx === carouselIdx ? "active" : ""}" onclick="goCarousel(${idx})" aria-label="${p.name}"></button>
+      `).join("");
+
+      applyCarouselPosition();
+    }
+
+    function applyCarouselPosition() {
+      const track = document.getElementById("carouselTrack");
+      if (track) track.style.transform = `translateX(-${carouselIdx * 100}%)`;
+      document.querySelectorAll(".car-dot").forEach((d, idx) => {
+        d.classList.toggle("active", idx === carouselIdx);
+      });
+    }
+
+    function moveCarousel(delta) {
+      const total = window.QUANTEDGE_CONFIG.products.length;
+      carouselIdx = (carouselIdx + delta + total) % total;
+      applyCarouselPosition();
+      restartCarouselTimer();
+    }
+
+    function goCarousel(idx) {
+      carouselIdx = idx;
+      applyCarouselPosition();
+      restartCarouselTimer();
+    }
+
+    function onCarouselClick(productId) {
+      if (productId === "charttrading") {
+        const el = document.getElementById("trading-suite");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      } else {
+        openSoftware(productId);
+      }
+    }
+
+    function startCarouselTimer() {
+      if (carouselTimer) clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => {
+        const total = window.QUANTEDGE_CONFIG.products.length;
+        carouselIdx = (carouselIdx + 1) % total;
+        applyCarouselPosition();
+      }, 4500);
+    }
+
+    function pauseCarousel() {
+      if (carouselTimer) { clearInterval(carouselTimer); carouselTimer = null; }
+    }
+
+    function resumeCarousel() {
+      startCarouselTimer();
+    }
+
+    function restartCarouselTimer() {
+      pauseCarousel();
+      startCarouselTimer();
+    }
+
+    // Navigation & Dropdown
     function toggleDropdown(e) {
       e.stopPropagation();
       const dd = document.getElementById("softwareDropdown");
@@ -1349,13 +1480,14 @@
         const key = el.getAttribute("data-i18n");
         if (t[key]) el.textContent = t[key];
       });
+      document.getElementById("heroTitleHtml").innerHTML = t.heroTitleHtml;
 
       const ct = cfg.products.find((p) => p.id === "charttrading");
       if (ct) document.getElementById("heroDemoBtn").href = getDownloadHref(ct);
 
+      renderCarousel();
       renderDropdowns();
       renderProducts();
-      renderComparison();
       renderFaq();
       renderFooter();
     }
@@ -1395,9 +1527,9 @@
         const def = p.plans.find((pl) => pl.featured) || p.plans[0];
         selectedPlans[p.id] = def.id;
       }
-      const viewIdx = activeViews[p.id] || 0;
-      const hasSecondImg = p.secondaryImg && p.secondaryImg !== p.hero;
-      const curImg = (viewIdx === 1 && hasSecondImg) ? p.secondaryImg : p.hero;
+      const gallery = p.gallery && p.gallery.length ? p.gallery : [{ src: p.hero, labelEn: "Main", labelEs: "Principal" }];
+      const viewIdx = Math.min(activeViews[p.id] || 0, gallery.length - 1);
+      const curImg = gallery[viewIdx].src;
       const activePlan = p.plans.find((pl) => pl.id === selectedPlans[p.id]) || p.plans[0];
       const subtitle = currentLang === "es" ? p.subtitleEs : p.subtitleEn;
       const features = currentLang === "es" ? p.featuresEs : p.featuresEn;
@@ -1420,8 +1552,17 @@
         `;
       }).join("");
 
-      const demoLabel = p.demoRequestOnly ? t.btnReqDemo : t.btnDemo;
-      const footLabel = p.demoRequestOnly ? t.demoReqFoot : t.demoFoot;
+      const tabsHtml = gallery.length > 1 ? `
+        <div class="media-footer">
+          <div class="view-tabs">
+            ${gallery.map((g, idx) => `
+              <button type="button" class="view-tab ${idx === viewIdx ? "active" : ""}" onclick="selectView('${p.id}', ${idx})">
+                ${currentLang === "es" ? g.labelEs : g.labelEn}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      ` : "";
 
       return `
         <article class="product-card" id="product-${p.id}">
@@ -1429,15 +1570,7 @@
             <div class="media-stage" onclick="openLightbox('${curImg}')">
               <img src="${curImg}" alt="${p.name}" loading="lazy" />
             </div>
-            <div class="media-footer">
-              ${hasSecondImg ? `
-                <div class="view-tabs">
-                  <button type="button" class="view-tab ${viewIdx === 0 ? "active" : ""}" onclick="selectView('${p.id}', 0)">${t.view1}</button>
-                  <button type="button" class="view-tab ${viewIdx === 1 ? "active" : ""}" onclick="selectView('${p.id}', 1)">${t.view2}</button>
-                </div>
-              ` : `<span></span>`}
-              <span class="spec-text">${p.fileSize} · ${p.osSpec}</span>
-            </div>
+            ${tabsHtml}
           </div>
 
           <div class="product-body">
@@ -1458,18 +1591,15 @@
 
             <div class="plans-grid">${plansHtml}</div>
 
-            <div>
-              <div class="cta-group">
-                <a class="btn btn-primary" href="${getDownloadHref(p)}" target="_blank" rel="noopener">
-                  ${SVG_DL}
-                  <span>${demoLabel}</span>
-                </a>
-                <button type="button" class="btn btn-white" onclick="openCheckout('${p.id}','${activePlan.id}')">
-                  ${SVG_CARD}
-                  <span>${t.btnPay} ($${activePlan.price})</span>
-                </button>
-              </div>
-              <div class="demo-note">${footLabel}</div>
+            <div class="cta-group">
+              <a class="btn btn-primary" href="${getDownloadHref(p)}" target="_blank" rel="noopener">
+                ${SVG_DL}
+                <span>${t.btnDemo}</span>
+              </a>
+              <button type="button" class="btn btn-white" onclick="openCheckout('${p.id}','${activePlan.id}')">
+                ${SVG_CARD}
+                <span>${t.btnBuy} ($${activePlan.price})</span>
+              </button>
             </div>
           </div>
         </article>
@@ -1491,24 +1621,6 @@
           document.getElementById("secondaryContainer").innerHTML = renderProductCard(sec);
         }
       }
-    }
-
-    function renderComparison() {
-      const c = I18N[currentLang].compare;
-      document.getElementById("compareTable").innerHTML = `
-        <thead>
-          <tr>${c.head.map((h) => `<th>${h}</th>`).join("")}</tr>
-        </thead>
-        <tbody>
-          ${c.rows.map((r) => `
-            <tr>
-              <td>${r[0]}</td>
-              <td class="col-us">${r[1]}</td>
-              <td class="col-them">${r[2]}</td>
-            </tr>
-          `).join("")}
-        </tbody>
-      `;
     }
 
     function renderFaq() {
@@ -1534,7 +1646,6 @@
       )}`;
       document.getElementById("footerLinks").innerHTML = `
         <a href="${waHref}" target="_blank" rel="noopener">${t.supportWa}</a>
-        <a href="mailto:${cfg.supportEmail}">${cfg.supportEmail}</a>
       `;
     }
 
@@ -1577,13 +1688,13 @@
       renderPaymentBody();
     }
 
-    function onPurchaseClick(channel, methodLabel) {
+    function onPurchaseClick(methodLabel) {
       if (!currentModalState) return;
       trackEvent("purchase_intent", {
         product_id: currentModalState.product.id,
         plan_id: currentModalState.plan.id,
         amount_usd: currentModalState.plan.price,
-        method: `${methodLabel} (${channel})`
+        method: `${methodLabel} (whatsapp)`
       });
     }
 
@@ -1616,8 +1727,7 @@
           ? `Hola QuantEdge Labs! Acabo de enviar $${plan.price} USD por ${cur.label} para ${product.name} (${planLabel}). Adjunto mi comprobante para activar mi licencia PRO.`
           : `Hi QuantEdge Labs! I just sent $${plan.price} USD via ${cur.label} for ${product.name} (${planLabel}). Attaching my confirmation to activate my PRO license.`;
         actions.innerHTML = `
-          <a class="btn btn-primary" onclick="onPurchaseClick('whatsapp','${cur.label}')" href="https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${t.btnWaPaid}</a>
-          <a class="btn btn-outline" onclick="onPurchaseClick('email','${cur.label}')" href="mailto:${cfg.supportEmail}?subject=${encodeURIComponent("PRO Payment: " + product.name + " - " + planLabel)}&body=${encodeURIComponent(msg)}">${t.btnEmailPaid}</a>
+          <a class="btn btn-primary" onclick="onPurchaseClick('${cur.label}')" href="https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${t.btnWaPaid}</a>
         `;
       } else {
         area.innerHTML = `
@@ -1634,8 +1744,7 @@
           ? `Hola QuantEdge Labs! Quiero adquirir ${product.name} — ${planLabel} ($${plan.price} USD). ¿Me envías los datos de Binance Pay o Billetera Crypto para activar mi licencia?`
           : `Hi QuantEdge Labs! I want to purchase ${product.name} — ${planLabel} ($${plan.price} USD). Please share your Binance Pay or Crypto Wallet details to activate my license.`;
         actions.innerHTML = `
-          <a class="btn btn-primary" onclick="onPurchaseClick('whatsapp','Binance/Wallet')" href="https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${t.btnWaOrder}</a>
-          <a class="btn btn-outline" onclick="onPurchaseClick('email','Binance/Wallet')" href="mailto:${cfg.supportEmail}?subject=${encodeURIComponent("Order: " + product.name + " - " + planLabel)}&body=${encodeURIComponent(msg)}">${t.btnEmailOrder}</a>
+          <a class="btn btn-primary" onclick="onPurchaseClick('Binance/Wallet')" href="https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${t.btnWaOrder}</a>
         `;
       }
     }
@@ -1660,6 +1769,7 @@
 
     renderViewVisibility();
     setLang(currentLang);
+    startCarouselTimer();
   </script>
 </body>
 </html>
