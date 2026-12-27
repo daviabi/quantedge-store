@@ -29,7 +29,7 @@ window.QUANTEDGE_CONFIG = {
       subtitleEn: "A standalone Windows execution and backtesting desk connected directly to your local MetaTrader 5. Built for traders who want 20x tick replay, draggable SL/TP risk management, and NautilusTrader Rust backtests without monthly web data subscriptions.",
       subtitleEs: "Terminal independiente de Windows conectada directamente a tu MetaTrader 5 local. Diseñada para operar con ejecución 1-Clic, Bar Replay 20x, gestión visual de riesgo y backtesting en Rust sin pagar suscripciones web mensuales.",
       plans: [
-        { id: "ct-monthly", labelEn: "Monthly PRO", labelEs: "Mensual PRO", price: 29, origPrice: 49, periodEn: "/ month", periodEs: "/ mes", tagEn: "Save 40%", tagEs: "40% OFF" },
+        { id: "ct-monthly", labelEn: "Monthly PRO", labelEs: "Mensual PRO", price: 10, origPrice: 29, periodEn: "/ month", periodEs: "/ mes", tagEn: "Save 65%", tagEs: "65% OFF" },
         { id: "ct-lifetime", labelEn: "Lifetime License", labelEs: "Licencia Lifetime", price: 150, origPrice: 250, periodEn: "one-time", periodEs: "pago único", tagEn: "Most Popular", tagEs: "Más Elegido", featured: true },
       ],
       featuresEn: [
