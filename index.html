@@ -1890,6 +1890,32 @@
           </div>
         </div>
 
+        ${p.demoVideo ? `
+        <section class="section" id="sec-demo-video">
+          <div class="container">
+            <div class="section-head">
+              <h2>${currentLang === "es" ? `Mira ${p.name} en Acción` : `See ${p.name} in Action`}</h2>
+              <p>${currentLang === "es"
+                ? "Escáner de patrones de acción del precio de alta precisión en tiempo real conectado directamente a IQ Option y Quotex."
+                : "High-precision real-time price action pattern scanner connected directly to IQ Option and Quotex."}</p>
+            </div>
+            <div class="video-showcase-wrap">
+              <div class="video-frame">
+                <video id="secProductVideo" controls playsinline preload="metadata" poster="${p.demoPoster || p.hero}">
+                  <source src="${p.demoVideo}" type="video/mp4" />
+                </video>
+                <div class="video-play-overlay" id="secVideoOverlay" onclick="playSecVideo()">
+                  <div class="play-circle">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </div>
+                  <span class="play-caption">${currentLang === "es" ? `Reproducir Demo de ${p.name}` : `Play ${p.name} Demo`}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        ` : ""}
+
         <section class="section" id="sec-pricing">
           <div class="container">
             <div class="section-head">
@@ -1899,6 +1925,19 @@
           </div>
         </section>
       `;
+      const secVid = document.getElementById("secProductVideo");
+      const secOv = document.getElementById("secVideoOverlay");
+      if (secVid && secOv) {
+        secVid.addEventListener("play", () => secOv.classList.add("hidden"));
+        secVid.addEventListener("ended", () => secOv.classList.remove("hidden"));
+      }
+    }
+
+    function playSecVideo() {
+      const v = document.getElementById("secProductVideo");
+      const ov = document.getElementById("secVideoOverlay");
+      if (ov) ov.classList.add("hidden");
+      if (v) v.play().catch(() => {});
     }
 
     function renderFaq() {
