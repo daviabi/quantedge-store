@@ -1,11 +1,11 @@
 // ============================================================================
-// QUANTEDGE LABS — CONFIGURACIÓN DE PRODUCTOS, PRECIOS Y MÉTODOS DE PAGO
-// Pega aquí tu Binance Pay ID y dirección de billetera cuando quieras que
-// aparezcan con botón "Copiar" al abrir el modal de Método de Pago.
+// TRADERCODE X — CONFIGURACIÓN DE PRODUCTOS, PRECIOS Y MÉTODOS DE PAGO
+// Contacto oficial único: Telegram @TRADERCODEFX (https://t.me/TRADERCODEFX)
 // ============================================================================
 window.QUANTEDGE_CONFIG = {
-  brand: "QuantEdge Labs",
-  whatsappNumber: "584145353253", // +58 414-5353253
+  brand: "TraderCodeX",
+  telegramUrl: "https://t.me/TRADERCODEFX",
+  telegramHandle: "@TRADERCODEFX",
   payments: {
     binancePayId: "",      // Ej: "123456789"
     walletNetwork: "USDT (TRC20 / BEP20)",
@@ -28,8 +28,6 @@ window.QUANTEDGE_CONFIG = {
         { src: "img/charttrading_live.jpg", labelEn: "MT5 Live & Replay", labelEs: "Gráfico MT5" },
         { src: "img/charttrading_mc3d.jpg", labelEn: "Monte Carlo 3D", labelEs: "Monte Carlo 3D" },
       ],
-      downloadUrl: "https://github.com/daviabi/charttrading-releases/releases/download/charttrading-v2.6/ChartTrading_PRO_Whop_v2.6.zip",
-      demoRequestOnly: false,
       subtitleEn: "A standalone Windows trading desk connected directly to your local MetaTrader 5. Built for 1-click order management, unlimited 20x Bar Replay, visual risk control, and Rust backtesting.",
       subtitleEs: "Terminal independiente de Windows conectada directamente a tu MetaTrader 5 local. Diseñada para ejecución 1-Clic, Bar Replay 20x ilimitado, control visual de riesgo y backtesting en Rust.",
       plans: [
@@ -67,8 +65,6 @@ window.QUANTEDGE_CONFIG = {
       gallery: [
         { src: "img/binary_hero.jpg", labelEn: "Overview", labelEs: "Principal" },
       ],
-      downloadUrl: "",
-      demoRequestOnly: true,
       subtitleEn: "Dedicated Windows desktop software for binary options trading with direct IQ Option and Quotex support, multi-asset candlestick pattern scanning, local market memory, and structured risk controls.",
       subtitleEs: "Software de escritorio para Windows enfocado en opciones binarias con conexión directa a IQ Option y Quotex, escáner multi-par de patrones de velas, memoria de mercado local y gestión de riesgo.",
       plans: [
@@ -107,8 +103,6 @@ window.QUANTEDGE_CONFIG = {
         { src: "img/clipforge_hero.jpg", labelEn: "Overview", labelEs: "Principal" },
         { src: "img/clipforge_app.jpg", labelEn: "Desktop App", labelEs: "Interfaz Real" },
       ],
-      downloadUrl: "https://github.com/daviabi/charttrading-releases/releases/download/clipforge-v1.0/ClipForge_AI_PRO_Whop_v1.0.zip",
-      demoRequestOnly: false,
       subtitleEn: "Offline desktop clipper that turns long trading recaps, streams, and YouTube videos into vertical 9:16 clips with word-level animated captions—rendered locally with zero monthly limits.",
       subtitleEs: "Recortador de escritorio 100% local que convierte recaps de trading, streams y videos de YouTube en clips verticales 9:16 con subtítulos palabra por palabra, sin límites mensuales.",
       plans: [
