@@ -66,6 +66,7 @@ window.QUANTEDGE_CONFIG = {
     {
       id: "binaryoptions",
       category: "trading",
+      paidOnly: true,
       version: "1.0",
       name: "Binary Options PRO",
       shortEn: "Binary Options Software · IQ Option & Quotex",
@@ -82,8 +83,7 @@ window.QUANTEDGE_CONFIG = {
       subtitleEn: "Specialized trading software for binary options with direct IQ Option and Quotex integration, real-time multi-pair pattern scanning, and structured risk controls.",
       subtitleEs: "Software especializado para opciones binarias con conexión directa a IQ Option y Quotex, escáner multi-par de patrones en tiempo real y control de riesgo.",
       plans: [
-        { id: "bo-monthly", labelEn: "Monthly PRO", labelEs: "Mensual PRO", price: 15, origPrice: 35, periodEn: "/ month", periodEs: "/ mes", tagEn: "Launch Offer", tagEs: "Lanzamiento" },
-        { id: "bo-lifetime", labelEn: "Lifetime License", labelEs: "Licencia Lifetime", price: 79, origPrice: 149, periodEn: "one-time", periodEs: "pago único", tagEn: "One-Time", tagEs: "Pago Único", featured: true },
+        { id: "bo-lifetime", labelEn: "Lifetime License", labelEs: "Licencia de Pago Único", price: 79, origPrice: 149, periodEn: "one-time", periodEs: "pago único", tagEn: "One-Time", tagEs: "Pago Único", featured: true },
       ],
       featuresEn: [
         "Direct connection to IQ Option and Quotex trading accounts",
