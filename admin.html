@@ -319,6 +319,15 @@
   <script>
     let ADMIN_KEY = sessionStorage.getItem("qe_admin_key") || "";
 
+    function esc(v) {
+      return String(v == null ? "" : v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function switchTab(tab) {
       document.getElementById("viewLicenses").style.display = tab === "licenses" ? "block" : "none";
       document.getElementById("viewAnalytics").style.display = tab === "analytics" ? "block" : "none";
@@ -367,45 +376,46 @@
       `;
 
       document.getElementById("demoTable").innerHTML = (d.demos_by_product || []).map((r) =>
-        `<tr><td>${r.product_id || "-"}</td><td><strong>${r.cnt}</strong></td></tr>`
+        `<tr><td>${esc(r.product_id || "-")}</td><td><strong>${Number(r.cnt || 0)}</strong></td></tr>`
       ).join("") || `<tr><td colspan="2" style="color:#687385">Sin descargas aún</td></tr>`;
 
       document.getElementById("countryTable").innerHTML = (d.visits_by_country || []).map((r) =>
-        `<tr><td>${r.country || "-"}</td><td><strong>${r.cnt}</strong></td></tr>`
+        `<tr><td>${esc(r.country || "-")}</td><td><strong>${Number(r.cnt || 0)}</strong></td></tr>`
       ).join("") || `<tr><td colspan="2" style="color:#687385">Sin visitas aún</td></tr>`;
 
       document.getElementById("salesTable").innerHTML = (d.recent_sales || []).map((s) =>
-        `<tr><td>${s.created_at}</td><td>${s.product_id}</td><td>${s.plan_label}</td><td style="color:#6ee7b7"><strong>$${s.amount_usd}</strong></td><td>${s.payment_method}</td><td><code>${s.license_key || "-"}</code></td><td>${s.customer_note || "-"}</td></tr>`
+        `<tr><td>${esc(s.created_at)}</td><td>${esc(s.product_id)}</td><td>${esc(s.plan_label)}</td><td style="color:#6ee7b7"><strong>$${Number(s.amount_usd || 0)}</strong></td><td>${esc(s.payment_method)}</td><td><code>${esc(s.license_key || "-")}</code></td><td>${esc(s.customer_note || "-")}</td></tr>`
       ).join("") || `<tr><td colspan="7" style="color:#687385">Aún no hay compras registradas</td></tr>`;
 
       document.getElementById("eventsTable").innerHTML = (d.recent_events || []).map((e) =>
-        `<tr><td>${e.created_at}</td><td><strong>${e.event_type}</strong></td><td>${e.product_id || "-"}</td><td>${e.plan_id || "-"} ${e.amount_usd ? "($" + e.amount_usd + ")" : ""}</td><td>${e.country || "-"}</td><td>${e.method || "-"}</td></tr>`
+        `<tr><td>${esc(e.created_at)}</td><td><strong>${esc(e.event_type)}</strong></td><td>${esc(e.product_id || "-")}</td><td>${esc(e.plan_id || "-")} ${e.amount_usd ? "($" + Number(e.amount_usd) + ")" : ""}</td><td>${esc(e.country || "-")}</td><td>${esc(e.method || "-")}</td></tr>`
       ).join("") || `<tr><td colspan="6" style="color:#687385">Sin eventos aún</td></tr>`;
     }
 
     function renderLicenses(list) {
       document.getElementById("licensesTable").innerHTML = list.map((lic) => {
         const cls = lic.status === "active" ? "st-active" : lic.status === "suspended" ? "st-suspended" : "st-demo";
-        const expText = lic.plan === "lifetime" ? "Permanente" : (lic.expires_at ? lic.expires_at.replace("T", " ").slice(0, 16) : "-");
+        const expText = lic.plan === "lifetime" ? "Permanente" : (lic.expires_at ? String(lic.expires_at).replace("T", " ").slice(0, 16) : "-");
+        const safeId = Number(lic.id);
         return `
           <tr>
-            <td><span class="st-pill ${cls}">${lic.status}</span></td>
-            <td>${lic.product_id}<br><span style="color:#687385;font-size:0.74rem">${lic.app_version || ""}</span></td>
+            <td><span class="st-pill ${cls}">${esc(lic.status)}</span></td>
+            <td>${esc(lic.product_id)}<br><span style="color:#687385;font-size:0.74rem">${esc(lic.app_version || "")}</span></td>
             <td>
-              <div><code>${lic.hwid || "(sin PC aún)"}</code></div>
-              ${lic.license_key ? `<div style="margin-top:2px"><code style="color:#6ee7b7">${lic.license_key}</code></div>` : ""}
+              <div><code>${esc(lic.hwid || "(sin PC aún)")}</code></div>
+              ${lic.license_key ? `<div style="margin-top:2px"><code style="color:#6ee7b7">${esc(lic.license_key)}</code></div>` : ""}
             </td>
-            <td><strong>${lic.plan}</strong><br><span style="color:#8b95a5;font-size:0.76rem">${expText}</span></td>
-            <td>${(lic.last_seen || "").replace("T", " ").slice(0, 16)}<br><span style="color:#687385;font-size:0.74rem">${lic.country || "-"}</span></td>
-            <td>${lic.customer_note || "-"}</td>
+            <td><strong>${esc(lic.plan)}</strong><br><span style="color:#8b95a5;font-size:0.76rem">${esc(expText)}</span></td>
+            <td>${esc(String(lic.last_seen || "").replace("T", " ").slice(0, 16))}<br><span style="color:#687385;font-size:0.74rem">${esc(lic.country || "-")}</span></td>
+            <td>${esc(lic.customer_note || "-")}</td>
             <td>
               <div class="actions-cell">
                 ${lic.status !== "suspended"
-                  ? `<button class="btn-sm btn-red" onclick="licAction(${lic.id}, 'suspend')">Desactivar</button>`
-                  : `<button class="btn-sm btn-green" onclick="licAction(${lic.id}, 'reactivate')">Reactivar</button>`}
-                <button class="btn-sm btn-green" onclick="licAction(${lic.id}, 'activate_30d')">+30d PRO</button>
-                <button class="btn-sm btn-cyan" onclick="licAction(${lic.id}, 'activate_lifetime')">Lifetime</button>
-                <button class="btn-sm btn-amber" onclick="licAction(${lic.id}, 'extend_demo_3d')">+3d Demo</button>
+                  ? `<button class="btn-sm btn-red" onclick="licAction(${safeId}, 'suspend')">Desactivar</button>`
+                  : `<button class="btn-sm btn-green" onclick="licAction(${safeId}, 'reactivate')">Reactivar</button>`}
+                <button class="btn-sm btn-green" onclick="licAction(${safeId}, 'activate_30d')">+30d PRO</button>
+                <button class="btn-sm btn-cyan" onclick="licAction(${safeId}, 'activate_lifetime')">Lifetime</button>
+                <button class="btn-sm btn-amber" onclick="licAction(${safeId}, 'extend_demo_3d')">+3d Demo</button>
               </div>
             </td>
           </tr>
@@ -439,7 +449,7 @@
       const data = await res.json();
       if (res.ok) {
         msg.className = "ok";
-        msg.innerHTML = `Licencia creada en D1: <code>${data.license_key || data.hwid}</code> (${data.plan})`;
+        msg.innerHTML = `Licencia creada en D1: <code>${esc(data.license_key || data.hwid)}</code> (${esc(data.plan)})`;
         document.getElementById("nHwid").value = "";
         document.getElementById("nKey").value = "";
         document.getElementById("nNote").value = "";
