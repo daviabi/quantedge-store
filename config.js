@@ -74,6 +74,8 @@ window.QUANTEDGE_CONFIG = {
       carouselDescEs: "Escáner multi-par de patrones y ejecución rápida CALL / PUT para IQ Option y Quotex.",
       logo: "img/binary_logo.jpg",
       hero: "img/binary_hero.jpg",
+      demoVideo: "/media/binaryoptions-demo.mp4",
+      demoPoster: "img/binary_demo_poster.jpg",
       gallery: [
         { src: "img/binary_hero.jpg", labelEn: "Overview", labelEs: "Principal" },
       ],
