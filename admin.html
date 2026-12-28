@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuantEdge Labs — Control de Licencias &amp; Analíticas (Cloudflare D1)</title>
+  <title>TraderCodeX — Control de Licencias &amp; Analíticas (Cloudflare D1)</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/jpeg" href="img/charttrading_logo.jpg" />
   <style>
@@ -180,7 +180,7 @@
 <body>
   <div class="wrap">
     <div id="loginView" class="login-box">
-      <h2>QuantEdge Labs · Panel Privado</h2>
+      <h2>TraderCodeX · Panel Privado</h2>
       <p>Control de licencias en tiempo real, cuentas demo, visitas y ventas en Cloudflare D1.</p>
       <input type="password" id="adminKeyInput" placeholder="Clave de administrador" onkeydown="if(event.key==='Enter') doLogin()" />
       <button style="width:100%; margin-top:12px;" onclick="doLogin()">Entrar al Panel</button>
@@ -190,7 +190,7 @@
     <div id="dashView" style="display:none;">
       <header>
         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-          <h1>QuantEdge Labs — Control Remoto &amp; Analíticas</h1>
+          <h1>TraderCodeX — Control Remoto &amp; Analíticas</h1>
           <span class="sub-badge">Cloudflare D1 Live</span>
         </div>
         <div style="display:flex; gap:10px; align-items:center;">
@@ -223,7 +223,7 @@
             </select>
             <input type="text" id="nHwid" placeholder="HWID del cliente (opcional)" />
             <input type="text" id="nKey" placeholder="Clave personalizada (vacío = autogenerar)" />
-            <input type="text" id="nNote" placeholder="Cliente / WhatsApp / Nota" />
+            <input type="text" id="nNote" placeholder="Cliente / Telegram / Nota" />
           </div>
           <button onclick="createLicense()">Crear / Activar en D1</button>
           <div id="licMsg"></div>
@@ -270,7 +270,7 @@
               <option value="Wallet Crypto">Wallet Crypto (USDT)</option>
             </select>
             <input type="text" id="sKey" placeholder="Clave entregada" />
-            <input type="text" id="sNote" placeholder="Cliente / WhatsApp" />
+            <input type="text" id="sNote" placeholder="Cliente / Telegram" />
           </div>
           <button onclick="recordSale()">Guardar Compra en D1</button>
           <div id="saleMsg"></div>
