@@ -1864,11 +1864,19 @@
                 </div>
                 <p style="font-size:1.06rem;color:#cbd5e1;line-height:1.65;margin-bottom:28px;">${subtitle}</p>
                 <div style="display:flex;flex-wrap:wrap;gap:12px;">
-                  <a class="btn btn-primary" href="${getDownloadHref(p)}" target="_blank" rel="noopener">
-                    ${SVG_DL}
-                    <span>${t.btnDemo}</span>
-                  </a>
-                  <a class="btn btn-glass" href="#sec-pricing">${t.secPlansTitle}</a>
+                  ${p.paidOnly ? `
+                    <button type="button" class="btn btn-primary" onclick="openCheckout('${p.id}', '${p.plans[0].id}')">
+                      ${SVG_CARD}
+                      <span>${currentLang === "es" ? `Comprar PRO ($${p.plans[0].price} Pago Único)` : `Buy PRO ($${p.plans[0].price} One-Time)`}</span>
+                    </button>
+                    ${p.demoVideo ? `<a class="btn btn-glass" href="#sec-demo-video">${t.heroCtaWatch}</a>` : `<a class="btn btn-glass" href="#sec-pricing">${t.secPlansTitle}</a>`}
+                  ` : `
+                    <a class="btn btn-primary" href="${getDownloadHref(p)}" target="_blank" rel="noopener">
+                      ${SVG_DL}
+                      <span>${t.btnDemo}</span>
+                    </a>
+                    <a class="btn btn-glass" href="#sec-pricing">${t.secPlansTitle}</a>
+                  `}
                 </div>
               </div>
 
@@ -1919,9 +1927,9 @@
         <section class="section" id="sec-pricing">
           <div class="container">
             <div class="section-head">
-              <h2>${p.name} — ${t.secPlansTitle}</h2>
+              <h2>${p.name} — ${p.paidOnly ? (currentLang === "es" ? "Licencia de Pago Único" : "One-Time License") : t.secPlansTitle}</h2>
             </div>
-            <div class="pricing-grid">${renderPricingCardsHtml(p)}</div>
+            <div class="pricing-grid" style="${p.plans.length === 1 ? "grid-template-columns:minmax(0,460px);justify-content:center;" : ""}">${renderPricingCardsHtml(p)}</div>
           </div>
         </section>
       `;
