@@ -1934,7 +1934,18 @@
       if (cfg.payments.binancePayId && cfg.payments.binancePayId.trim()) {
         methods.push({ id: "binance", label: "Binance Pay", value: cfg.payments.binancePayId.trim(), network: "Binance Pay ID" });
       }
-      if (cfg.payments.walletAddress && cfg.payments.walletAddress.trim()) {
+      if (Array.isArray(cfg.payments.wallets)) {
+        cfg.payments.wallets.forEach((w) => {
+          if (w && w.address && w.address.trim()) {
+            methods.push({
+              id: w.id || w.label,
+              label: w.label || "Crypto Wallet",
+              value: w.address.trim(),
+              network: w.network || w.label || "Crypto Wallet Network"
+            });
+          }
+        });
+      } else if (cfg.payments.walletAddress && cfg.payments.walletAddress.trim()) {
         methods.push({
           id: "wallet",
           label: cfg.payments.walletNetwork || "Crypto Wallet",
