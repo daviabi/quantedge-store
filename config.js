@@ -7,9 +7,21 @@ window.QUANTEDGE_CONFIG = {
   telegramUrl: "https://t.me/TRADERCODEFX",
   telegramHandle: "@TRADERCODEFX",
   payments: {
-    binancePayId: "",      // Ej: "123456789"
-    walletNetwork: "USDT (TRC20 / BEP20)",
-    walletAddress: "",     // Ej: "TXxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    binancePayId: "88036516",
+    wallets: [
+      {
+        id: "trc20",
+        label: "USDT (TRC20)",
+        network: "Tron (TRC20) — USDT",
+        address: "TKLWSzVNHryW1uqfb2VTcMSkLzv4KFpii3",
+      },
+      {
+        id: "bep20",
+        label: "USDT (BEP20)",
+        network: "BNB Smart Chain (BEP20) — USDT",
+        address: "0xb9420e6740e69cce481a22eb5feddb7b0ed2678b",
+      },
+    ],
   },
   products: [
     {
