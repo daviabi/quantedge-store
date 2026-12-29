@@ -1018,26 +1018,153 @@
     .order-bar .o-amt { font-size: 1.45rem; font-weight: 900; color: var(--accent); }
     .pay-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
     .pay-tab {
-      padding: 10px 12px;
+      padding: 10px 8px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #0a0d14;
       color: var(--text-2);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.15s;
+    }
+    .pay-tab small {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.02em;
     }
     .pay-tab.active {
       border-color: var(--accent);
       color: #fff;
       background: var(--accent-bg);
     }
+    .instant-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .verify-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .verify-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+    }
+    .tx-input {
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 11px 12px;
+      color: #fff;
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 0.84rem;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .tx-input:focus { border-color: var(--accent); }
+    .verify-status {
+      font-size: 0.83rem;
+      line-height: 1.45;
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      display: none;
+    }
+    .verify-status.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+    .verify-status.info {
+      display: block;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #a7f3d0;
+    }
+    .receipt-card {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.12), rgba(10, 13, 20, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .receipt-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .receipt-check {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #04130d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .receipt-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(6, 9, 15, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+    }
+    .receipt-meta span { color: var(--text-3); display: block; font-size: 0.72rem; }
+    .receipt-meta strong { color: #fff; font-weight: 700; }
+    .key-highlight {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(4, 19, 13, 0.75);
+    }
+    .key-highlight code {
+      color: #6ee7b7;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .sub-help-link {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-3);
+      text-decoration: none;
+    }
+    .sub-help-link:hover { color: #fff; text-decoration: underline; }
     .pay-panel {
       background: #0a0d14;
       border: 1px solid var(--border);
@@ -1431,13 +1558,26 @@
         btnDemo: "Message Me for Demo Link",
         btnDemoShort: "Get Demo",
         btnBuy: "Buy PRO",
-        modalTitle: "Payment Method",
-        modalSub: "Direct checkout with fast PRO license activation.",
+        modalTitle: "Secure Instant Checkout",
+        modalSub: "Automated blockchain verification with instant license & download.",
         copyBtn: "Copy",
         copiedBtn: "Copied",
         availTitle: "Available Payment Options",
         availDesc: "Message me on Telegram (@TRADERCODEFX) to receive our official Binance Pay ID or Crypto Wallet details. Right after confirmation, we activate your PRO license immediately.",
-        afterPayHint: "Send the exact USD total above, then send your confirmation or transaction hash on Telegram (@TRADERCODEFX) for immediate activation.",
+        afterPayHint: "Send the exact USD total above, then send your confirmation on Telegram (@TRADERCODEFX) for fast activation.",
+        autoBadge: "Instant 24/7 Blockchain Verification",
+        step1Label: "Step 1 · Send exact USDT to this wallet",
+        step2Label: "Step 2 · Paste your Transaction Hash (TXID) to unlock immediately",
+        txPlaceholder: "Paste your TXID / Transaction Hash here...",
+        verifyBtn: "Verify Payment & Unlock Download",
+        verifyingBtn: "Verifying on Blockchain...",
+        txEmptyErr: "Please paste your transaction hash (TXID) after completing the transfer.",
+        verifiedTitle: "Payment Verified on Blockchain",
+        verifiedSub: "Your official receipt, PRO license key, and direct download are unlocked below.",
+        keyLabel: "Your Official PRO License Key (Save this)",
+        dlNowBtn: "Download Software Now",
+        tgPriorityBtn: "Claim Priority Download on Telegram",
+        needHelpTg: "Need help or prefer manual support? Telegram @TRADERCODEFX",
         btnTgOrder: "Continue on Telegram (@TRADERCODEFX)",
         btnTgPaid: "Send Confirmation on Telegram",
         supportTg: "Telegram Support (@TRADERCODEFX)",
@@ -1448,8 +1588,8 @@
             a: "Click 'Message Me for Demo Link' to reach us on Telegram (@TRADERCODEFX) and we will send you the official download link directly."
           },
           {
-            q: "How do I pay and receive my PRO license?",
-            a: "Select Monthly or Lifetime and click 'Buy PRO' to view our payment options. Once you send your confirmation on Telegram (@TRADERCODEFX), we activate your PRO license immediately."
+            q: "How do I receive my download and PRO license after paying?",
+            a: "Pay via USDT (TRC20 or BEP20), paste your Transaction Hash (TXID) right inside the checkout window, and our server verifies it on the blockchain in seconds — unlocking your verified receipt, PRO license key, and direct download automatically 24/7."
           },
           {
             q: "Does the software require my broker password?",
@@ -1501,13 +1641,26 @@
         btnDemo: "Escríbeme y te paso el enlace",
         btnDemoShort: "Pedir Demo",
         btnBuy: "Comprar PRO",
-        modalTitle: "Método de Pago",
-        modalSub: "Pago directo con activación rápida de tu licencia PRO.",
+        modalTitle: "Pago Seguro e Instantáneo",
+        modalSub: "Verificación automática en blockchain con descarga y licencia al instante.",
         copyBtn: "Copiar",
         copiedBtn: "Copiado",
         availTitle: "Opciones de Pago Disponibles",
         availDesc: "Escríbeme por Telegram (@TRADERCODEFX) para recibir nuestros datos oficiales de Binance Pay o Billetera Crypto. Apenas confirmes el pago, activamos tu licencia PRO al instante.",
-        afterPayHint: "Envía el monto exacto en USD indicado arriba y compártenos tu comprobante o hash por Telegram (@TRADERCODEFX) para activar tu licencia de inmediato.",
+        afterPayHint: "Envía el monto exacto en USD a nuestro Binance Pay ID y compártenos tu comprobante por Telegram (@TRADERCODEFX) para activación rápida.",
+        autoBadge: "Verificación Automática 24/7 en Blockchain",
+        step1Label: "Paso 1 · Envía el monto exacto en USDT a esta wallet",
+        step2Label: "Paso 2 · Pega tu Hash / TXID para descargar al instante",
+        txPlaceholder: "Pega aquí tu TXID / Hash de la transacción...",
+        verifyBtn: "Verificar Pago y Desbloquear Descarga",
+        verifyingBtn: "Verificando en Blockchain...",
+        txEmptyErr: "Por favor pega el Hash / TXID de tu transferencia después de enviar el pago.",
+        verifiedTitle: "Pago Verificado en Blockchain",
+        verifiedSub: "Tu comprobante oficial, clave PRO y descarga directa ya están desbloqueados.",
+        keyLabel: "Tu Clave Oficial de Licencia PRO (Guárdala)",
+        dlNowBtn: "Descargar Software Ahora",
+        tgPriorityBtn: "Recibir Descarga Prioritaria en Telegram",
+        needHelpTg: "¿Necesitas ayuda o prefieres soporte directo? Telegram @TRADERCODEFX",
         btnTgOrder: "Continuar en Telegram (@TRADERCODEFX)",
         btnTgPaid: "Enviar Comprobante por Telegram",
         supportTg: "Soporte Telegram (@TRADERCODEFX)",
@@ -1518,8 +1671,8 @@
             a: "Haz clic en 'Escríbeme y te paso el enlace' para contactarme por Telegram (@TRADERCODEFX) y te envío el enlace oficial de descarga directamente."
           },
           {
-            q: "¿Cómo realizo el pago y recibo mi licencia PRO?",
-            a: "Elige Mensual o Lifetime y pulsa 'Comprar PRO' para ver las opciones de pago. Apenas envíes tu comprobante por Telegram (@TRADERCODEFX), activamos tu licencia PRO al instante."
+            q: "¿Cómo recibo mi descarga y licencia PRO después de pagar?",
+            a: "Paga en USDT (TRC20 o BEP20), pega el Hash / TXID en la misma ventana de pago y nuestro servidor verifica tu pago en la blockchain en segundos — desbloqueando automáticamente 24/7 tu comprobante, clave PRO y descarga directa."
           },
           {
             q: "¿El software pide las contraseñas de mi broker?",
@@ -1978,30 +2131,32 @@
       trackEvent("checkout_open", { product_id: product.id, plan_id: plan.id, amount_usd: plan.price });
 
       const methods = [];
-      if (cfg.payments.binancePayId && cfg.payments.binancePayId.trim()) {
-        methods.push({ id: "binance", label: "Binance Pay", value: cfg.payments.binancePayId.trim(), network: "Binance Pay ID" });
-      }
       if (Array.isArray(cfg.payments.wallets)) {
         cfg.payments.wallets.forEach((w) => {
           if (w && w.address && w.address.trim()) {
             methods.push({
               id: w.id || w.label,
               label: w.label || "Crypto Wallet",
+              subTag: "⚡ 24/7",
+              autoVerify: (w.id === "trc20" || w.id === "bep20"),
               value: w.address.trim(),
               network: w.network || w.label || "Crypto Wallet Network"
             });
           }
         });
-      } else if (cfg.payments.walletAddress && cfg.payments.walletAddress.trim()) {
+      }
+      if (cfg.payments.binancePayId && cfg.payments.binancePayId.trim()) {
         methods.push({
-          id: "wallet",
-          label: cfg.payments.walletNetwork || "Crypto Wallet",
-          value: cfg.payments.walletAddress.trim(),
-          network: cfg.payments.walletNetwork || "Crypto Wallet Network"
+          id: "binance",
+          label: "Binance Pay",
+          subTag: "Telegram",
+          autoVerify: false,
+          value: cfg.payments.binancePayId.trim(),
+          network: "Binance Pay ID"
         });
       }
 
-      currentModalState = { product, plan, methods, activeMethod: methods[0] ? methods[0].id : null };
+      currentModalState = { product, plan, methods, activeMethod: methods[0] ? methods[0].id : null, verifiedReceipt: null };
       document.getElementById("modalTitle").textContent = t.modalTitle;
       document.getElementById("modalSub").textContent = t.modalSub;
       document.getElementById("sumProduct").textContent = `${product.name} v${product.version}`;
@@ -2029,44 +2184,175 @@
       });
     }
 
+    function escHtml(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    async function verifyUsdtPayment() {
+      if (!currentModalState) return;
+      const t = I18N[currentLang];
+      const { product, plan, activeMethod } = currentModalState;
+      const inputEl = document.getElementById("txidInput");
+      const statusEl = document.getElementById("verifyStatus");
+      const btnEl = document.getElementById("verifyPayBtn");
+      const txid = (inputEl ? inputEl.value : "").trim();
+
+      if (!txid) {
+        statusEl.className = "verify-status err";
+        statusEl.textContent = t.txEmptyErr;
+        return;
+      }
+
+      btnEl.disabled = true;
+      btnEl.textContent = t.verifyingBtn;
+      statusEl.className = "verify-status info";
+      statusEl.textContent = t.verifyingBtn;
+
+      try {
+        const res = await fetch("/api/payments/verify-usdt", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            network: activeMethod,
+            txid: txid,
+            product_id: product.id,
+            plan_id: plan.id
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          statusEl.className = "verify-status err";
+          statusEl.textContent = data.error || (currentLang === "es"
+            ? "No pudimos confirmar ese TXID todavía. Verifica la red, el monto y espera 15–30 segundos tras enviar."
+            : "Could not verify that TXID yet. Double-check the network and amount, and wait 15–30 seconds after sending.");
+          btnEl.disabled = false;
+          btnEl.textContent = t.verifyBtn;
+          return;
+        }
+        currentModalState.verifiedReceipt = data;
+        renderPaymentBody();
+      } catch (e) {
+        statusEl.className = "verify-status err";
+        statusEl.textContent = currentLang === "es"
+          ? "Error de conexión al verificar. Intenta de nuevo en unos segundos."
+          : "Network error while verifying. Please try again in a few seconds.";
+        btnEl.disabled = false;
+        btnEl.textContent = t.verifyBtn;
+      }
+    }
+
     function renderPaymentBody() {
       const cfg = window.QUANTEDGE_CONFIG;
       const t = I18N[currentLang];
-      const { product, plan, methods, activeMethod } = currentModalState;
+      const { product, plan, methods, activeMethod, verifiedReceipt } = currentModalState;
       const planLabel = currentLang === "es" ? plan.labelEs : plan.labelEn;
       const area = document.getElementById("paymentDynamicArea");
       const actions = document.getElementById("modalActions");
 
-      if (methods.length > 0) {
-        const cur = methods.find((m) => m.id === activeMethod) || methods[0];
+      if (verifiedReceipt) {
+        const shortTx = verifiedReceipt.txid.length > 22
+          ? `${verifiedReceipt.txid.slice(0, 10)}...${verifiedReceipt.txid.slice(-8)}`
+          : verifiedReceipt.txid;
         area.innerHTML = `
-          <div class="pay-tabs">
-            ${methods.map((m) => `
-              <button type="button" class="pay-tab ${m.id === cur.id ? "active" : ""}" onclick="selectPayTab('${m.id}')">${m.label}</button>
-            `).join("")}
-          </div>
-          <div class="pay-panel">
-            <div class="pay-heading">${cur.network} · $${plan.price} USD</div>
-            <div class="copy-box">
-              <code>${cur.value}</code>
-              <button type="button" class="copy-btn" onclick="copyText('${cur.value}', this)">${t.copyBtn}</button>
+          <div class="receipt-card">
+            <div class="receipt-head">
+              <div class="receipt-check">✓</div>
+              <div>
+                <div style="font-weight:800;font-size:1.05rem;color:#fff;">${t.verifiedTitle}</div>
+                <div style="font-size:0.82rem;color:#a7f3d0;">${t.verifiedSub}</div>
+              </div>
             </div>
-            <p class="pay-note">${t.afterPayHint}</p>
+            <div class="receipt-meta">
+              <div><span>${currentLang === "es" ? "Monto Confirmado" : "Confirmed Amount"}</span><strong>$${Number(verifiedReceipt.paid_usd).toFixed(2)} USDT (${escHtml(verifiedReceipt.network.toUpperCase())})</strong></div>
+              <div><span>TXID</span><strong>${escHtml(shortTx)}</strong></div>
+            </div>
+            <div class="verify-label">${t.keyLabel}</div>
+            <div class="copy-box key-highlight">
+              <code>${escHtml(verifiedReceipt.license_key)}</code>
+              <button type="button" class="copy-btn" onclick="copyText('${escHtml(verifiedReceipt.license_key)}', this)">${t.copyBtn}</button>
+            </div>
           </div>
         `;
+        const tgMsg = currentLang === "es"
+          ? `Hola TraderCodeX! Mi pago de $${Number(verifiedReceipt.paid_usd).toFixed(2)} USDT (${verifiedReceipt.network.toUpperCase()}) fue verificado automáticamente. Producto: ${product.name} (${planLabel}). Clave: ${verifiedReceipt.license_key} | TXID: ${verifiedReceipt.txid}`
+          : `Hi TraderCodeX! My $${Number(verifiedReceipt.paid_usd).toFixed(2)} USDT (${verifiedReceipt.network.toUpperCase()}) payment was automatically verified. Product: ${product.name} (${planLabel}). Key: ${verifiedReceipt.license_key} | TXID: ${verifiedReceipt.txid}`;
+        if (verifiedReceipt.download_url) {
+          actions.innerHTML = `
+            <a class="btn btn-primary" href="${escHtml(verifiedReceipt.download_url)}" target="_blank" rel="noopener">${SVG_DL} <span>${t.dlNowBtn}</span></a>
+            <a class="sub-help-link" href="${cfg.telegramUrl}?text=${encodeURIComponent(tgMsg)}" target="_blank" rel="noopener">${t.needHelpTg}</a>
+          `;
+        } else {
+          actions.innerHTML = `
+            <a class="btn btn-primary" href="${cfg.telegramUrl}?text=${encodeURIComponent(tgMsg)}" target="_blank" rel="noopener">${t.tgPriorityBtn}</a>
+          `;
+        }
+        return;
+      }
+
+      if (methods.length > 0) {
+        const cur = methods.find((m) => m.id === activeMethod) || methods[0];
         const msg = currentLang === "es"
           ? `Hola TraderCodeX! Acabo de enviar $${plan.price} USD por ${cur.label} para ${product.name} (${planLabel}). Adjunto mi comprobante para activar mi licencia PRO.`
           : `Hi TraderCodeX! I just sent $${plan.price} USD via ${cur.label} for ${product.name} (${planLabel}). Attaching my confirmation to activate my PRO license.`;
-        actions.innerHTML = `
-          <a class="btn btn-primary" onclick="onPurchaseClick('${cur.label}')" href="${cfg.telegramUrl}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${t.btnTgPaid}</a>
-        `;
+
+        if (cur.autoVerify) {
+          area.innerHTML = `
+            <div class="pay-tabs">
+              ${methods.map((m) => `
+                <button type="button" class="pay-tab ${m.id === cur.id ? "active" : ""}" onclick="selectPayTab('${m.id}')">
+                  <span>${m.label}</span>
+                  <small>${m.subTag || ""}</small>
+                </button>
+              `).join("")}
+            </div>
+            <div class="pay-panel">
+              <div class="instant-badge">⚡ ${t.autoBadge}</div>
+              <div class="pay-heading">${t.step1Label} · ${cur.network} ($${plan.price} USDT)</div>
+              <div class="copy-box">
+                <code>${cur.value}</code>
+                <button type="button" class="copy-btn" onclick="copyText('${cur.value}', this)">${t.copyBtn}</button>
+              </div>
+              <div class="verify-box">
+                <label class="verify-label" for="txidInput">${t.step2Label}</label>
+                <input id="txidInput" class="tx-input" type="text" autocomplete="off" spellcheck="false" placeholder="${t.txPlaceholder}" />
+                <div id="verifyStatus" class="verify-status"></div>
+              </div>
+            </div>
+          `;
+          actions.innerHTML = `
+            <button type="button" id="verifyPayBtn" class="btn btn-primary" style="width:100%;" onclick="verifyUsdtPayment()">${t.verifyBtn}</button>
+            <a class="sub-help-link" onclick="onPurchaseClick('${cur.label}')" href="${cfg.telegramUrl}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${t.needHelpTg}</a>
+          `;
+        } else {
+          area.innerHTML = `
+            <div class="pay-tabs">
+              ${methods.map((m) => `
+                <button type="button" class="pay-tab ${m.id === cur.id ? "active" : ""}" onclick="selectPayTab('${m.id}')">
+                  <span>${m.label}</span>
+                  <small>${m.subTag || ""}</small>
+                </button>
+              `).join("")}
+            </div>
+            <div class="pay-panel">
+              <div class="pay-heading">${cur.network} · $${plan.price} USD</div>
+              <div class="copy-box">
+                <code>${cur.value}</code>
+                <button type="button" class="copy-btn" onclick="copyText('${cur.value}', this)">${t.copyBtn}</button>
+              </div>
+              <p class="pay-note">${t.afterPayHint}</p>
+            </div>
+          `;
+          actions.innerHTML = `
+            <a class="btn btn-primary" onclick="onPurchaseClick('${cur.label}')" href="${cfg.telegramUrl}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${t.btnTgPaid}</a>
+          `;
+        }
       } else {
         area.innerHTML = `
           <div class="pay-panel">
             <div class="pay-heading">${t.availTitle}</div>
             <div class="method-pills">
               <span class="method-pill">Binance Pay</span>
-              <span class="method-pill">${cfg.payments.walletNetwork || "Crypto Wallet"}</span>
+              <span class="method-pill">USDT (TRC20 / BEP20)</span>
             </div>
             <p class="pay-note">${t.availDesc}</p>
           </div>
