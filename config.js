@@ -92,7 +92,6 @@ window.QUANTEDGE_CONFIG = {
         "High-speed charting with instant CALL / PUT execution",
         "Built-in market history database to log and review setups",
         "Customizable session risk limits, stop-win and stop-loss guards",
-        "Private direct execution — your credentials remain strictly under your control",
       ],
       featuresEs: [
         "Conexión directa a cuentas de IQ Option y Quotex",
@@ -100,7 +99,6 @@ window.QUANTEDGE_CONFIG = {
         "Gráficos de alta velocidad con ejecución rápida CALL / PUT",
         "Base de datos integrada para registrar y auditar tus setups",
         "Límites configurables de riesgo por sesión (stop-win y stop-loss)",
-        "Ejecución privada y directa — tus credenciales siempre bajo tu control",
       ],
     },
     {
