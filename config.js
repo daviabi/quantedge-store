@@ -27,6 +27,7 @@ window.QUANTEDGE_CONFIG = {
     {
       id: "charttrading",
       category: "trading",
+      demoUrl: "/go/charttrading",
       version: "2.6",
       name: "ChartTrading PRO",
       shortEn: "MetaTrader 5 & Rust Backtesting",
@@ -105,6 +106,7 @@ window.QUANTEDGE_CONFIG = {
     {
       id: "clipforge",
       category: "tools",
+      paidOnly: true,
       version: "1.0",
       name: "ClipForge AI PRO",
       shortEn: "AI 9:16 Video Clipper",
