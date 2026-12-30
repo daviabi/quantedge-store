@@ -1682,8 +1682,21 @@
       }
     };
 
+    function resolveInitialProduct() {
+      try {
+        const cfg = window.QUANTEDGE_CONFIG;
+        const params = new URLSearchParams(window.location.search);
+        const raw = (params.get("product") || params.get("p") || window.location.hash.replace(/^#/, "") || "").trim().toLowerCase();
+        if (raw && cfg && Array.isArray(cfg.products)) {
+          const hit = cfg.products.find((p) => p.id.toLowerCase() === raw);
+          if (hit) return hit.id;
+        }
+      } catch (e) {}
+      return "charttrading";
+    }
+
     let currentLang = localStorage.getItem("quantedge_lang") || "en";
-    let activePageProduct = "charttrading";
+    let activePageProduct = resolveInitialProduct();
     let secViewImgIdx = 0;
     let currentModalState = null;
 
@@ -1847,6 +1860,7 @@
       if (productId !== "charttrading") pauseCtVideo();
       activePageProduct = productId;
       secViewImgIdx = 0;
+      try { history.replaceState(null, "", productId === "charttrading" ? window.location.pathname + window.location.search : "#" + productId); } catch (e) {}
       renderViewVisibility();
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1868,6 +1882,7 @@
     function showMainTrading(scrollTop) {
       closeAllDropdowns();
       activePageProduct = "charttrading";
+      try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
       renderViewVisibility();
       renderAll();
       if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
